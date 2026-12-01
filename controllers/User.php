@@ -163,7 +163,7 @@ class User extends Controller
         if (!$browser->exists()) {
             $parser = new UserAgentParser();
             $ua = $parser->parse($user_agent);
-            if (!empty($ua->platform)) {
+            if (!empty($ua->platform())) {
                 $browser->set([
                     "user_agent" => $user_agent,
                     "browser_name" => $ua->browser(),

@@ -1,9 +1,9 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19-11.8.6-MariaDB, for debian-linux-gnu (x86_64)
+-- MariaDB dump 10.20-11.8.9-MariaDB, for debian-linux-gnu (x86_64)
 --
 -- Host: localhost    Database: blackphp
 -- ------------------------------------------------------
--- Server version	11.8.6-MariaDB-0+deb13u1 from Debian
+-- Server version	11.8.9-MariaDB-0+deb13u1 from Debian
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -213,7 +213,8 @@ SELECT NULL,
 	NEW.`default_value`,
 	0,
 	NOW()
-FROM `entities` */;;
+FROM `entities` 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -244,20 +245,20 @@ DROP TABLE IF EXISTS `available_methods`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `available_methods` AS SELECT
- 1 AS `method_id`,
-  1 AS `module_id`,
-  1 AS `method_name`,
-  1 AS `method_url`,
-  1 AS `method_icon`,
-  1 AS `default_order`,
-  1 AS `element_id`,
-  1 AS `permissions`,
-  1 AS `status`,
-  1 AS `method_order`,
-  1 AS `id`,
-  1 AS `label`,
-  1 AS `entity_id`,
-  1 AS `role_id` */;
+ NULL AS `method_id`,
+ NULL AS `module_id`,
+ NULL AS `method_name`,
+ NULL AS `method_url`,
+ NULL AS `method_icon`,
+ NULL AS `default_order`,
+ NULL AS `element_id`,
+ NULL AS `permissions`,
+ NULL AS `status`,
+ NULL AS `method_order`,
+ NULL AS `id`,
+ NULL AS `label`,
+ NULL AS `entity_id`,
+ NULL AS `role_id` */;
 SET character_set_client = @saved_cs_client;
 
 --
@@ -269,15 +270,15 @@ DROP TABLE IF EXISTS `available_modules`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `available_modules` AS SELECT
- 1 AS `module_id`,
-  1 AS `module_name`,
-  1 AS `module_url`,
-  1 AS `module_icon`,
-  1 AS `default_order`,
-  1 AS `status`,
-  1 AS `entity_id`,
-  1 AS `role_id`,
-  1 AS `module_order` */;
+ NULL AS `module_id`,
+ NULL AS `module_name`,
+ NULL AS `module_url`,
+ NULL AS `module_icon`,
+ NULL AS `default_order`,
+ NULL AS `status`,
+ NULL AS `entity_id`,
+ NULL AS `role_id`,
+ NULL AS `module_order` */;
 SET character_set_client = @saved_cs_client;
 
 --
@@ -353,7 +354,8 @@ SELECT NULL,
 	`default_value`,
 	0,
 	now()
-FROM `app_options` */;;
+FROM `app_options` 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -369,22 +371,22 @@ DROP TABLE IF EXISTS `entity_data`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `entity_data` AS SELECT
- 1 AS `entity_id`,
-  1 AS `entity_name`,
-  1 AS `entity_slogan`,
-  1 AS `admin_role`,
-  1 AS `admin_user`,
-  1 AS `entity_begin`,
-  1 AS `entity_subdomain`,
-  1 AS `app_name`,
-  1 AS `default_locale`,
-  1 AS `creation_installer`,
-  1 AS `creation_time`,
-  1 AS `edition_installer`,
-  1 AS `installer_edition_time`,
-  1 AS `edition_user`,
-  1 AS `user_edition_time`,
-  1 AS `status` */;
+ NULL AS `entity_id`,
+ NULL AS `entity_name`,
+ NULL AS `entity_slogan`,
+ NULL AS `admin_role`,
+ NULL AS `admin_user`,
+ NULL AS `entity_begin`,
+ NULL AS `entity_subdomain`,
+ NULL AS `app_name`,
+ NULL AS `default_locale`,
+ NULL AS `creation_installer`,
+ NULL AS `creation_time`,
+ NULL AS `edition_installer`,
+ NULL AS `installer_edition_time`,
+ NULL AS `edition_user`,
+ NULL AS `user_edition_time`,
+ NULL AS `status` */;
 SET character_set_client = @saved_cs_client;
 
 --
@@ -464,26 +466,26 @@ DROP TABLE IF EXISTS `installation_data`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `installation_data` AS SELECT
- 1 AS `entity_id`,
-  1 AS `entity_name`,
-  1 AS `entity_slogan`,
-  1 AS `admin_role`,
-  1 AS `admin_user`,
-  1 AS `entity_begin`,
-  1 AS `entity_subdomain`,
-  1 AS `app_name`,
-  1 AS `default_locale`,
-  1 AS `creation_installer`,
-  1 AS `creation_time`,
-  1 AS `edition_installer`,
-  1 AS `installer_edition_time`,
-  1 AS `edition_user`,
-  1 AS `user_edition_time`,
-  1 AS `status`,
-  1 AS `user_id`,
-  1 AS `user_name`,
-  1 AS `nickname`,
-  1 AS `email` */;
+ NULL AS `entity_id`,
+ NULL AS `entity_name`,
+ NULL AS `entity_slogan`,
+ NULL AS `admin_role`,
+ NULL AS `admin_user`,
+ NULL AS `entity_begin`,
+ NULL AS `entity_subdomain`,
+ NULL AS `app_name`,
+ NULL AS `default_locale`,
+ NULL AS `creation_installer`,
+ NULL AS `creation_time`,
+ NULL AS `edition_installer`,
+ NULL AS `installer_edition_time`,
+ NULL AS `edition_user`,
+ NULL AS `user_edition_time`,
+ NULL AS `status`,
+ NULL AS `user_id`,
+ NULL AS `user_name`,
+ NULL AS `nickname`,
+ NULL AS `email` */;
 SET character_set_client = @saved_cs_client;
 
 --
@@ -609,23 +611,23 @@ DROP TABLE IF EXISTS `user_data`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `user_data` AS SELECT
- 1 AS `user_id`,
-  1 AS `entity_id`,
-  1 AS `user_name`,
-  1 AS `nickname`,
-  1 AS `email`,
-  1 AS `password`,
-  1 AS `password_hash`,
-  1 AS `theme_id`,
-  1 AS `locale`,
-  1 AS `role_id`,
-  1 AS `creation_user`,
-  1 AS `creation_time`,
-  1 AS `edition_user`,
-  1 AS `edition_time`,
-  1 AS `status`,
-  1 AS `last_login`,
-  1 AS `role_name` */;
+ NULL AS `user_id`,
+ NULL AS `entity_id`,
+ NULL AS `user_name`,
+ NULL AS `nickname`,
+ NULL AS `email`,
+ NULL AS `password`,
+ NULL AS `password_hash`,
+ NULL AS `theme_id`,
+ NULL AS `locale`,
+ NULL AS `role_id`,
+ NULL AS `creation_user`,
+ NULL AS `creation_time`,
+ NULL AS `edition_user`,
+ NULL AS `edition_time`,
+ NULL AS `status`,
+ NULL AS `last_login`,
+ NULL AS `role_name` */;
 SET character_set_client = @saved_cs_client;
 
 --

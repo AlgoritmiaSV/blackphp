@@ -32,47 +32,47 @@ $table_width: auto;
 $small_button_bg: #d9d9d9;
 $input_bg: #e6e6e6;
 $checkbox_h_bg: #eeeeff;
-@mixin content_section
-{
-	/* default */
+
+@mixin content_section {
+    /* default */
 }
-@mixin link_active_after
-{
-	top: 18px;
-	border-bottom: 10px solid #ffffff;
-	border-left: 10px solid transparent;
-	border-right: 10px solid transparent;
-	left: calc(50% - 10px);
+
+@mixin link_active_after {
+    top: 18px;
+    border-bottom: 10px solid #ffffff;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    left: calc(50% - 10px);
 }
-@mixin main_nav_a
-{
-	display: inline-block;
-	padding: 5px 7px;
-	margin-bottom: 2px;
-	background-color: #56698c;
+
+@mixin main_nav_a {
+    display: inline-block;
+    padding: 5px 7px;
+    margin-bottom: 2px;
+    background-color: #56698c;
 }
-@media screen and (max-width: 799px)
-{
-	#main_nav
-	{
-		text-align: center;
-	}
-	#main_nav a
-	{
-		padding: 10px !important;
-		margin: 5px;
-		width: 80px;
-	}
-	#main_nav a span
-	{
-		display: block;
-	}
-	.nav_link_active::after
-	{
-		top: auto !important;
-		bottom: 0px;
-	}
+
+@media screen and (max-width: 799px) {
+    #main_nav {
+        text-align: center;
+    }
+
+    #main_nav a {
+        padding: 10px !important;
+        margin: 5px;
+        width: 80px;
+    }
+
+    #main_nav a span {
+        display: block;
+    }
+
+    .nav_link_active::after {
+        top: auto !important;
+        bottom: 0px;
+    }
 }
+
 @import 'main.scss';
 
 /* **************** Estilos de formulario **************** */
@@ -81,7 +81,7 @@ $close_form_bg: transparent;
 $close_form_h_bg: #cccccc;
 $details_table_even_bg: #ffffff;
 $details_table_odd_bg: #e9f0ff;
-$form_content_bg:#ffffff;
+$form_content_bg: #ffffff;
 $form_content_shadow: 0px 0px 4px 4px #999999;
 $form_message_bg: #f0f0ff;
 $form_title_bg: #e6e6e6;

@@ -33,65 +33,72 @@ $table_width: 100%;
 $small_button_bg: #828282;
 $input_bg: #404040;
 $checkbox_h_bg: #404044;
-@mixin content_section
-{
-	display: table;
-	width: 100%;
+
+@mixin content_section {
+    display: table;
+    width: 100%;
 }
-@mixin link_active_after
-{
-	top: 16px;
-	border-top: 10px solid transparent;
-	border-bottom: 10px solid transparent;
-	border-right: 10px solid #333333;
-	right: 0px;
+
+@mixin link_active_after {
+    top: 16px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid #333333;
+    right: 0px;
 }
-@mixin main_nav_a
-{
-	display: block;
-	padding: 14px 7px;
-	margin-bottom: 2px;
-	background-color: #535458;
+
+@mixin main_nav_a {
+    display: block;
+    padding: 14px 7px;
+    margin-bottom: 2px;
+    background-color: #535458;
 }
+
 @import 'main.scss';
 
 /* Extra Main */
-body
-{
-	background-color: #333333;
-	color: #ffffff;
+body {
+    background-color: #333333;
+    color: #ffffff;
 }
 
-input, select, textarea
-{
-	color: #ffffff;
+input,
+select,
+textarea {
+    color: #ffffff;
 }
 
-.ui-widget-header
-{
-	border: 1px solid #636363 !important;
+.ui-widget-header {
+    border: 1px solid #636363 !important;
 }
 
-.ui-widget-content
-{
-	color: #ffffff !important;
-	background-color: #000000 !important;
+.ui-widget-content {
+    color: #ffffff !important;
+    background-color: #000000 !important;
 }
 
-.ui-dialog-titlebar
-{
-	background-color: #2c4b67 !important;
-	color: #ffffff !important;
+.ui-dialog-titlebar {
+    background-color: #2c4b67 !important;
+    color: #ffffff !important;
 }
 
-.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default, .ui-button, html .ui-button.ui-state-disabled:hover, html .ui-button.ui-state-disabled:active
-{
-	background-color: #8a8a8a !important;
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default,
+.ui-button,
+html .ui-button.ui-state-disabled:hover,
+html .ui-button.ui-state-disabled:active {
+    background-color: #8a8a8a !important;
 }
 
-.ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited, a.ui-button, a:link.ui-button, a:visited.ui-button, .ui-button
-{
-	color: #000000 !important;
+.ui-state-default a,
+.ui-state-default a:link,
+.ui-state-default a:visited,
+a.ui-button,
+a:link.ui-button,
+a:visited.ui-button,
+.ui-button {
+    color: #000000 !important;
 }
 
 /* **************** Estilos de formularios **************** */
@@ -100,7 +107,7 @@ $close_form_bg: transparent;
 $close_form_h_bg: #666666;
 $details_table_even_bg: #444444;
 $details_table_odd_bg: #666666;
-$form_content_bg:#525252;
+$form_content_bg: #525252;
 $form_content_shadow: 0px 0px 4px 4px #000000;
 $form_message_bg: #666666;
 $form_title_bg: #353535;

@@ -1,41 +1,41 @@
 <div class="content_viewer">
-	<div class="form_content">
-		<form action="SavePreferences" data-reset="{{ module }}/">
-			<div class="form_title">
-				_(Preferences)
-				<a class="close_form" href="#"><img src="public/images/close.png"></a>
-			</div>
-			<div id="accordion">
-				[[ config_modules ]]
-				<h3>_({{ module_name }})</h3>
-				<div class="form_body">
-					{{ preferences }}
-				</div>[[/ config_modules ]]
-			</div>
-			<div class="form_foot">
-				<span class="button_group">
-					<button class="blue_button" type="submit">
-						<img src="public/images/outline/save.png" class="x-small_icon">
-						_(Save)
-					</button>
-					<button class="grey_button cancel_button" type="reset">
-						<img src="public/images/outline/cancel.png" class="x-small_icon">
-						_(Cancel)
-					</button>
-				</span>
-			</div>
-		</form>
-		<div class="sending">
-			<img src="public/images/loading.gif" class="small_icon">
-			<span>_(Saving)...</span>
-		</div>
-		<div class="error">
-			<img src="public/images/error.png" class="small_icon">
-			<span>_(Failed to save)</span>
-		</div>
-		<div class="success">
-			<img src="public/images/success.png" class="small_icon">
-			<span>_(Success)</span>
-		</div>
-	</div>
+    <div class="form_content">
+        <form action="SavePreferences" data-reset="{{ module }}/">
+            <div class="form_title">
+                _(Preferences)
+                <a class="close_form" href="#"><img src="public/images/close.png"></a>
+            </div>
+            <div id="accordion">
+                [[ config_modules ]]
+                <h3>_({{ module_name }})</h3>
+                <div class="form_body">
+                    {{ preferences }}
+                </div>[[/ config_modules ]]
+            </div>
+            <div class="form_foot">
+                <span class="button_group">
+                    <button class="blue_button" type="submit">
+                        <img src="public/images/outline/save.png" class="x-small_icon">
+                        _(Save)
+                    </button>
+                    <button class="grey_button cancel_button" type="reset">
+                        <img src="public/images/outline/cancel.png" class="x-small_icon">
+                        _(Cancel)
+                    </button>
+                </span>
+            </div>
+        </form>
+        <div class="sending">
+            <img src="public/images/loading.gif" class="small_icon">
+            <span>_(Saving)...</span>
+        </div>
+        <div class="error">
+            <img src="public/images/error.png" class="small_icon">
+            <span>_(Failed to save)</span>
+        </div>
+        <div class="success">
+            <img src="public/images/success.png" class="small_icon">
+            <span>_(Success)</span>
+        </div>
+    </div>
 </div>

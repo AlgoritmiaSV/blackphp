@@ -32,26 +32,27 @@ $table_width: 100%;
 $small_button_bg: #d9d9d9;
 $input_bg: #e6e6e6;
 $checkbox_h_bg: #eeeeff;
-@mixin content_section
-{
-	display: table;
-	width: 100%;
+
+@mixin content_section {
+    display: table;
+    width: 100%;
 }
-@mixin link_active_after
-{
-	top: 16px;
-	border-top: 10px solid transparent;
-	border-bottom: 10px solid transparent;
-	border-right: 10px solid #ffffff;
-	right: 0px;
+
+@mixin link_active_after {
+    top: 16px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid #ffffff;
+    right: 0px;
 }
-@mixin main_nav_a
-{
-	display: block;
-	padding: 14px 7px;
-	margin-bottom: 2px;
-	background-color: #395c52;
+
+@mixin main_nav_a {
+    display: block;
+    padding: 14px 7px;
+    margin-bottom: 2px;
+    background-color: #395c52;
 }
+
 @import 'main.scss';
 
 /* *************** Estilos de formularios ***************** */
@@ -60,7 +61,7 @@ $close_form_bg: transparent;
 $close_form_h_bg: #cccccc;
 $details_table_even_bg: #ffffff;
 $details_table_odd_bg: #f0f0f0;
-$form_content_bg:#ffffff;
+$form_content_bg: #ffffff;
 $form_content_shadow: 0px 0px 4px 4px #999999;
 $form_message_bg: #f0f0ff;
 $form_title_bg: #e0ffe0;

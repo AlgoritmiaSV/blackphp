@@ -1,628 +1,544 @@
 /*
-	Form Styles
-	By: Edwin Fajardo.
-//		https://www.edwinfajardo.com
-	Date-Time: 2019-12-15 21:36
-	All right reserved.
+    Form Styles
+    By: Edwin Fajardo.
+    https://www.edwinfajardo.com
+    Date-Time: 2019-12-15 21:36
+    All right reserved.
 */
-.action_icon
-{
-	text-decoration: none;
-	display: inline-block;
-	opacity: 0.2;
-	position: absolute;
-	top: 0px;
+.action_icon {
+    text-decoration: none;
+    display: inline-block;
+    opacity: 0.2;
+    position: absolute;
+    top: 0px;
 }
 
-.action_icon img
-{
-	width: 25px;
+.action_icon img {
+    width: 25px;
 }
 
-tr:hover .action_icon
-{
-	opacity: 1;
+tr:hover .action_icon {
+    opacity: 1;
 }
 
-.form_main_content
-{
-	background: $form_main_content_bg;
+.form_main_content {
+    background: $form_main_content_bg;
 }
 
-.classifier_button
-{
-	display: none;
+.classifier_button {
+    display: none;
 }
 
-.close_form
-{
-	width: 15px;
-	float: right;
-	padding: 5px;
-	border-radius: 3px;
-	margin:-6px -6px 0px 0px;
-	background-color: $close_form_bg;
+.close_form {
+    width: 15px;
+    float: right;
+    padding: 5px;
+    border-radius: 3px;
+    margin: -6px -6px 0px 0px;
+    background-color: $close_form_bg;
 }
 
-.close_form:hover
-{
-	background-color: $close_form_h_bg;
+.close_form:hover {
+    background-color: $close_form_h_bg;
 }
 
-.close_form img
-{
-	width: 100%;
+.close_form img {
+    width: 100%;
 }
 
-.date_input
-{
-	z-index: 1001;
-	position: relative;
+.date_input {
+    z-index: 1001;
+    position: relative;
 }
 
-.details_table .date_cell
-{
-	width: 90px;
+.details_table .date_cell {
+    width: 90px;
 }
 
-.details_table .small_cell
-{
-	width: 80px;
+.details_table .small_cell {
+    width: 80px;
 }
 
-.details_table .smallest_cell
-{
-	width: 40px;
+.details_table .smallest_cell {
+    width: 40px;
 }
 
-.details_table input
-{
-	width: 100% !important;
-	border: 0px;
-	box-shadow: none;
-	outline: 0px;
+.details_table input {
+    width: 100% !important;
+    border: 0px;
+    box-shadow: none;
+    outline: 0px;
 }
 
-.details_table input:focus
-{
-	box-shadow: none;
-	border: 0px;
+.details_table input:focus {
+    box-shadow: none;
+    border: 0px;
 }
 
-.details_table textarea
-{
-	width: 100%;
+.details_table textarea {
+    width: 100%;
 }
 
-.details_table, .details_table td, .details_table th
-{
-	border: 1px solid #d9d9d9;
+.details_table,
+.details_table td,
+.details_table th {
+    border: 1px solid #d9d9d9;
 }
 
-.details_table td
-{
-	padding: 0px;
+.details_table td {
+    padding: 0px;
 }
 
-.details_table td *
-{
-	vertical-align: top;
+.details_table td * {
+    vertical-align: top;
 }
 
-.details_table td:not(.select2_td):not(.radio_td) span
-{
-	padding: 5px;
-	vertical-align: top;
+.details_table td:not(.select2_td):not(.radio_td) span {
+    padding: 5px;
+    vertical-align: top;
 }
 
-.details_table tbody tr:nth-child(even)
-{
-	background-color: $details_table_even_bg;
+.details_table tbody tr:nth-child(even) {
+    background-color: $details_table_even_bg;
 }
 
-.details_table tbody tr:nth-child(odd)
-{
-	background-color: $details_table_odd_bg;
+.details_table tbody tr:nth-child(odd) {
+    background-color: $details_table_odd_bg;
 }
 
-.details_table .td_active
-{
-	box-shadow: 0px 0px 0px 2px #666666 inset;
+.details_table .td_active {
+    box-shadow: 0px 0px 0px 2px #666666 inset;
 }
 
-.details_table input
-{
-	background-color: transparent;
-	padding: 0px;
+.details_table input {
+    background-color: transparent;
+    padding: 0px;
 }
 
-.details_table textarea
-{
-	padding: 0px;
-	background-color: transparent;
-	border: 0px;
+.details_table textarea {
+    padding: 0px;
+    background-color: transparent;
+    border: 0px;
 }
 
-.form_body
-{
-	padding: 10px !important;
+.form_body {
+    padding: 10px !important;
 }
 
-.form_content
-{
-	background-color: $form_content_bg;
-	border-radius: 5px;
-	margin: 5px;
-	box-shadow: $form_content_shadow;
-	transition: all 1s ease-out;
+.form_content {
+    background-color: $form_content_bg;
+    border-radius: 5px;
+    margin: 5px;
+    box-shadow: $form_content_shadow;
+    transition: all 1s ease-out;
 }
 
-.form_entry
-{
-	padding: 10px 0px;
+.form_entry {
+    padding: 10px 0px;
 }
 
-.form_entry input:not(.default_width), .form_entry textarea
-{
-	width: calc(100% - 181px);
+.form_entry input:not(.default_width),
+.form_entry textarea {
+    width: calc(100% - 181px);
 }
 
-.form_entry textarea
-{
-	resize: none;
+.form_entry textarea {
+    resize: none;
 }
 
-.form_foot
-{
-	padding: 10px;
-	text-align: right;
+.form_foot {
+    padding: 10px;
+    text-align: right;
 }
 
-.form_title
-{
-	padding: 10px;
-	border-radius: 5px 5px 0px 0px;
-	background: $form_title_bg;
+.form_title {
+    padding: 10px;
+    border-radius: 5px 5px 0px 0px;
+    background: $form_title_bg;
 }
 
-.form_section_title
-{
-	padding: 10px;
-	background-color: #0002;
-	font-weight: bold;
+.form_section_title {
+    padding: 10px;
+    background-color: #0002;
+    font-weight: bold;
 }
 
-.hidden_entry
-{
-	display: none;
+.hidden_entry {
+    display: none;
 }
 
-.form_message
-{
-	padding: 10px;
-	border-radius: 5px;
-	background-color: $form_message_bg;
-	margin: 10px 0px;
+.form_message {
+    padding: 10px;
+    border-radius: 5px;
+    background-color: $form_message_bg;
+    margin: 10px 0px;
 }
 
 /* Tablas al pie de los formularios */
 
-.foot_table
-{
-	margin: 30px 0px 0px 0px;
+.foot_table {
+    margin: 30px 0px 0px 0px;
 }
 
-.foot_table .cell
-{
-	padding: 5px;
-	border: 1px solid #d9d9d9;
-	border-radius: 3px;
-	width: 50%;
+.foot_table .cell {
+    padding: 5px;
+    border: 1px solid #d9d9d9;
+    border-radius: 3px;
+    width: 50%;
 }
 
-.foot_table .notes
-{
-	width: -webkit-fill-available;
-	width: -moz-available;
-	width: fill-available;
+.foot_table .notes {
+    width: -webkit-fill-available;
+    width: -moz-available;
+    width: fill-available;
 }
 
-.total_entry
-{
-	text-align: right;
-	padding: 5px 0px;
+.total_entry {
+    text-align: right;
+    padding: 5px 0px;
 }
 
-.total_entry input
-{
-	width: 160px;
+.total_entry input {
+    width: 160px;
 }
 
-.total_entry label
-{
-	width: 100px;
+.total_entry label {
+    width: 100px;
 }
 
-.details_table, .details_table td, .details_table th
-{
-	border: $form_td_border;
-	border-collapse: collapse;
+.details_table,
+.details_table td,
+.details_table th {
+    border: $form_td_border;
+    border-collapse: collapse;
 }
 
-.details_table thead tr
-{
-	background-color: $form_thead_tr_bg;
-	color: #ffffff;
+.details_table thead tr {
+    background-color: $form_thead_tr_bg;
+    color: #ffffff;
 }
 
-.details_table th
-{
-	font-size: 8pt;
-	padding: 5px;
+.details_table th {
+    font-size: 8pt;
+    padding: 5px;
 }
 
-.details_table td:not(.select2_td):not(.radio_td)
-{
-	font-size: 10pt;
-	padding: 5px;
+.details_table td:not(.select2_td):not(.radio_td) {
+    font-size: 10pt;
+    padding: 5px;
 }
 
-.details_table td.select2_td
-{
-	padding: 2px;
+.details_table td.select2_td {
+    padding: 2px;
 }
 
-.details_table td
-{
-	position: relative;
-	vertical-align: top;
+.details_table td {
+    position: relative;
+    vertical-align: top;
 }
 
-.details_table
-{
-	width: 100%;
-	margin: 20px 0px 10px 0px;
+.details_table {
+    width: 100%;
+    margin: 20px 0px 10px 0px;
 }
 
-.inline_field
-{
-	display: inline-block;
-	width: fit-content;
-	padding: 5px;
-	margin: 0px 10px 0px 0px;
-	vertical-align: top;
+.inline_field {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px;
+    margin: 0px 10px 0px 0px;
+    vertical-align: top;
 }
 
-.inline_field label
-{
-	display: inline-block;
+.inline_field label {
+    display: inline-block;
 }
 
-.reload_button
-{
-	display: none;
+.reload_button {
+    display: none;
 }
 
-.delete_row_icon
-{
-	visibility: hidden;
+.delete_row_icon {
+    visibility: hidden;
 }
 
-.medium_form
-{
-	max-width: 700px;
-	margin: 25px auto;
+.medium_form {
+    max-width: 700px;
+    margin: 25px auto;
 }
 
-.small_form
-{
-	max-width: 500px;
-	margin: 50px auto;
+.small_form {
+    max-width: 500px;
+    margin: 50px auto;
 }
 
-.notes
-{
-	background-attachment: local;
-	background-image: $notes_bg_image;
-	line-height: 25px;
-	border: 0px !important;
+.notes {
+    background-attachment: local;
+    background-image: $notes_bg_image;
+    line-height: 25px;
+    border: 0px !important;
 }
 
-.complete_value
-{
-	display: none;
-	white-space: pre;
+.complete_value {
+    display: none;
+    white-space: pre;
 }
 
-.image-uploader
-{
-	cursor: pointer;
+.image-uploader {
+    cursor: pointer;
 }
 
-.image-uploader:hover
-{
-	background-color: #d9d9d9;
+.image-uploader:hover {
+    background-color: #d9d9d9;
 }
 
-.card_table input, .card_table select, .card_table textarea
-{
-	min-width: 300px;
+.card_table input,
+.card_table select,
+.card_table textarea {
+    min-width: 300px;
 }
 
-.card_table input
-{
-	border: 0px;
-	border-bottom: 1px solid #666666;
+.card_table input {
+    border: 0px;
+    border-bottom: 1px solid #666666;
 }
 
-.card_table textarea
-{
-	width: 100%;
+.card_table textarea {
+    width: 100%;
 }
 
-.template
-{
-	display: none;
+.template {
+    display: none;
 }
 
-.radio_td
-{
-	text-align: center;
-	padding: 0px !important;
-	min-height: 30px;
+.radio_td {
+    text-align: center;
+    padding: 0px !important;
+    min-height: 30px;
 }
 
-.description_label
-{
-	display: inline-block;
-	width: calc(100% - 250px);
-	vertical-align: top;
-	padding: 2px 0px;
-	border-bottom: 1px dashed #cccccc;
+.description_label {
+    display: inline-block;
+    width: calc(100% - 250px);
+    vertical-align: top;
+    padding: 2px 0px;
+    border-bottom: 1px dashed #cccccc;
 }
 
-.document_td
-{
-	width: 300px;
+.document_td {
+    width: 300px;
 }
 
-.logo_preview_container
-{
-	position: relative;
-	width: 200px;
-	margin: 0px auto;
-	overflow: hidden;
+.logo_preview_container {
+    position: relative;
+    width: 200px;
+    margin: 0px auto;
+    overflow: hidden;
 }
 
-.photo_preview_container
-{
-	position: relative;
-	width: 150px;
-	height: 200px;
-	overflow: hidden;
+.photo_preview_container {
+    position: relative;
+    width: 150px;
+    height: 200px;
+    overflow: hidden;
 }
 
 /* Activar checkboxes en tablas, filas y columnas */
-.check_table, .check_row
-{
-	text-decoration: none;
+.check_table,
+.check_row {
+    text-decoration: none;
 }
 
-.check_table:hover, .check_row:hover
-{
-	text-decoration: underline;
+.check_table:hover,
+.check_row:hover {
+    text-decoration: underline;
 }
 
-.button_group form
-{
-	display: inline-block;
+.button_group form {
+    display: inline-block;
 }
 
 .required-asterisk {
-	color: #ff6666;
-	margin-left: 2px;
+    color: #ff6666;
+    margin-left: 2px;
 }
 
 /* Descripción de items en selectores */
-.item-description
-{
-	color: #666666;
-	font-size: small;
+.item-description {
+    color: #666666;
+    font-size: small;
 }
 
 /* Input para buscar */
-.search_input
-{
-	padding: 8px 7px 7px 7px;
-	border-radius: 3px;
-	margin: 0px 5px 0px 0px;
-	width: 200px;
+.search_input {
+    padding: 8px 7px 7px 7px;
+    border-radius: 3px;
+    margin: 0px 5px 0px 0px;
+    width: 200px;
 }
 
-.warning_message
-{
-	padding: 7px;
-	border-radius: 5px;
-	margin: 10px 0px;
-	color: #cc0000;
-	text-align: center;
-	font-size: 12pt;
-	background-color: #ffcccc;
+.warning_message {
+    padding: 7px;
+    border-radius: 5px;
+    margin: 10px 0px;
+    color: #cc0000;
+    text-align: center;
+    font-size: 12pt;
+    background-color: #ffcccc;
 }
 
-.warning_message:empty
-{
-	display: none;
+.warning_message:empty {
+    display: none;
 }
 
-@media screen and (max-width: 799px)
-{
-	.action_icon
-	{
-		opacity: 0.5;
-	}
+@media screen and (max-width: 799px) {
+    .action_icon {
+        opacity: 0.5;
+    }
 
-	.form_entry label:not(.radio_container):not(.cbox_container):not(.switch):not(.description_label):not(.drop-label)
-	{
-		display: block;
-		width: auto;
-		opacity: 0.6;
-	}
+    .form_entry label:not(.radio_container):not(.cbox_container):not(.switch):not(.description_label):not(.drop-label) {
+        display: block;
+        width: auto;
+        opacity: 0.6;
+    }
 
-	.switch_span
-	{
-		padding: 0px 5px 10px 5px;
-		width: calc(100% - 80px);
-	}
+    .switch_span {
+        padding: 0px 5px 10px 5px;
+        width: calc(100% - 80px);
+    }
 
-	.form_entry input, .form_entry textarea
-	{
-		width: -webkit-fill-available !important;
-	}
+    .form_entry input,
+    .form_entry textarea {
+        width: -webkit-fill-available !important;
+    }
 
-	.form_entry input.default_width
-	{
-		width: calc(100% - 175px) !important;
-	}
-	
-	.form_content
-	{
-		margin: 0px;
-		box-shadow: none;
-		border-radius: 0px;
-		min-height: 100%;
-	}
+    .form_entry input.default_width {
+        width: calc(100% - 175px) !important;
+    }
 
-	.form_title
-	{
-		border-radius: 0px;
-		font-weight: bold;
-	}
+    .form_content {
+        margin: 0px;
+        box-shadow: none;
+        border-radius: 0px;
+        min-height: 100%;
+    }
 
-	.foot_table .cell
-	{
-		width: auto;
-	}
+    .form_title {
+        border-radius: 0px;
+        font-weight: bold;
+    }
 
-	.details_table, .details_table tbody, .details_table tr, .details_table td:not(.pc_cell), .details_table tfoot
-	{
-		display: block;
-		width: auto;
-	}
+    .foot_table .cell {
+        width: auto;
+    }
 
-	.details_table tr
-	{
-		border-radius: 5px;
-	}
+    .details_table,
+    .details_table tbody,
+    .details_table tr,
+    .details_table td:not(.pc_cell),
+    .details_table tfoot {
+        display: block;
+        width: auto;
+    }
 
-	.details_table td
-	{
-		padding: 5px 0px 5px 100px;
-	}
+    .details_table tr {
+        border-radius: 5px;
+    }
 
-	.details_table thead, .details_table th
-	{
-		display: none;
-	}
+    .details_table td {
+        padding: 5px 0px 5px 100px;
+    }
 
-	.details_table tbody td::before
-	{
-		content: attr(data-label);
-		width: 100px;
-		display: inline-block;
-		text-align: left;
-	}
+    .details_table thead,
+    .details_table th {
+        display: none;
+    }
 
-	.details_table tbody td input
-	{
-		width: calc(100% - 105px);
-	}
+    .details_table tbody td::before {
+        content: attr(data-label);
+        width: 100px;
+        display: inline-block;
+        text-align: left;
+    }
 
-	.details_table tbody td .complete_value
-	{
-		width: calc(100% - 105px);
-	}
+    .details_table tbody td input {
+        width: calc(100% - 105px);
+    }
 
-	.inline_field
-	{
-		display: block;
-		width: auto;
-		padding: 5px;
-		margin: 0px;
-	}
-	
-	.inline_field label
-	{
-		display: inline-block;
-		width: 100px;
-	}
+    .details_table tbody td .complete_value {
+        width: calc(100% - 105px);
+    }
 
-	.inline_field > input, .inline_field > .select2
-	{
-		width: calc(100% - 120px);
-	}
+    .inline_field {
+        display: block;
+        width: auto;
+        padding: 5px;
+        margin: 0px;
+    }
 
-	.description_label
-	{
-		display: block;
-		width: auto;
-	}
+    .inline_field label {
+        display: inline-block;
+        width: 100px;
+    }
 
-	.button_group
-	{
-		display: flex;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
+    .inline_field>input,
+    .inline_field>.select2 {
+        width: calc(100% - 120px);
+    }
 
-	.button_group:not(:first-child)
-	{
-		margin-top: 10px;
-	}
+    .description_label {
+        display: block;
+        width: auto;
+    }
+
+    .button_group {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .button_group:not(:first-child) {
+        margin-top: 10px;
+    }
 }
 
-@media screen and (min-width: 800px)
-{
-	.middle_line
-	{
-		background: linear-gradient(to bottom, $form_content_bg 0%, $form_content_bg 49%, #d9d9d9 50%, $form_content_bg 51%);
-	}
-	
-	.form_entry label:not(.radio_container):not(.cbox_container):not(.switch):not(.description_label):not(.drop-label)
-	{
-		display: inline-block;
-		width: 160px;
-		vertical-align: top;
-	}
+@media screen and (min-width: 800px) {
+    .middle_line {
+        background: linear-gradient(to bottom, $form_content_bg 0%, $form_content_bg 49%, #d9d9d9 50%, $form_content_bg 51%);
+    }
 
-	.form_foot button:not(.delete_button)
-	{
-		margin-left: 7px;
-	}
+    .form_entry label:not(.radio_container):not(.cbox_container):not(.switch):not(.description_label):not(.drop-label) {
+        display: inline-block;
+        width: 160px;
+        vertical-align: top;
+    }
 
-	.form_group
-	{
-		padding: 2px;
-		border-radius: 5px;
-		background-color: $input_bg;
-	}
-	
-	.details_table_container
-	{
-		max-height: 500px;
-		overflow-y: auto;
-	}
+    .form_foot button:not(.delete_button) {
+        margin-left: 7px;
+    }
 
-	.details_table_container .details_table thead th {
-		position: sticky;
-		top: 0;
-		z-index: 2;          /* keep headers above body cells */
-		background-color: $form_thead_tr_bg;
-		color: #ffffff;
-	}
+    .form_group {
+        padding: 2px;
+        border-radius: 5px;
+        background-color: $input_bg;
+    }
 
-	.details_table_container .details_table {
-		margin: 0px !important;
-	}
+    .details_table_container {
+        max-height: 500px;
+        overflow-y: auto;
+    }
+
+    .details_table_container .details_table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        /* keep headers above body cells */
+        background-color: $form_thead_tr_bg;
+        color: #ffffff;
+    }
+
+    .details_table_container .details_table {
+        margin: 0px !important;
+    }
 }

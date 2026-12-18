@@ -18,125 +18,121 @@
  * Incorporado el 2026-04-04
  */
 function calculationEvent(e) {
-	if (e.target.classList.contains("calculate_row")) {
-		const tbody = e.target.closest("tbody");
-		const rowCalcFn = tbody.dataset.rowCalculation;
-		const tableCalcFn = tbody.dataset.tableCalculation;
+    if (e.target.classList.contains("calculate_row")) {
+        const tbody = e.target.closest("tbody");
+        const rowCalcFn = tbody.dataset.rowCalculation;
+        const tableCalcFn = tbody.dataset.tableCalculation;
 
-		// Call row calculation
-		if (rowCalcFn && typeof window[rowCalcFn] === "function") {
-			window[rowCalcFn](e.target.closest("tr"));
-		}
+        // Call row calculation
+        if (rowCalcFn && typeof window[rowCalcFn] === "function") {
+            window[rowCalcFn](e.target.closest("tr"));
+        }
 
-		// Call table calculation (if defined)
-		if (tableCalcFn && typeof window[tableCalcFn] === "function") {
-			window[tableCalcFn](tbody);
-		}
-	}
+        // Call table calculation (if defined)
+        if (tableCalcFn && typeof window[tableCalcFn] === "function") {
+            window[tableCalcFn](tbody);
+        }
+    }
 };
 
 document.addEventListener("input", calculationEvent);
 $(document).on('change', '.calculate_row', calculationEvent);
 
-document.addEventListener('DOMContentLoaded', function (){
-	document.querySelectorAll(".add_row_button").forEach(button => {
-		button.addEventListener("click", function() {
-			const tbodyId = this.dataset.tbody;
-			const tbody = document.getElementById(tbodyId);
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll(".add_row_button").forEach(button => {
+        button.addEventListener("click", function () {
+            const tbodyId = this.dataset.tbody;
+            const tbody = document.getElementById(tbodyId);
 
-			// Check max items limit
-			const maxItemsAttr = tbody.getAttribute("data-max-items");
-			const maxItems = maxItemsAttr ? parseInt(maxItemsAttr, 10) : 0;
-			const currentRows = tbody.querySelectorAll("tr").length;
+            // Check max items limit
+            const maxItemsAttr = tbody.getAttribute("data-max-items");
+            const maxItems = maxItemsAttr ? parseInt(maxItemsAttr, 10) : 0;
+            const currentRows = tbody.querySelectorAll("tr").length;
 
-			if (maxItems > 0 && currentRows >= maxItems) {
-				// Prevent adding more rows
-				Swal.fire({
-					title: "Limit reached",
-					text: `You can only add up to ${maxItems} rows in this table.`,
-					icon: "info",
-					confirmButtonText: "OK"
-				});
-				return;
-			}
-		
-			tbody.querySelectorAll("td.td_active").forEach(cell => {
-				cell.classList.remove("td_active");
-			});
+            if (maxItems > 0 && currentRows >= maxItems) {
+                // Prevent adding more rows
+                Swal.fire({
+                    title: "Limit reached",
+                    text: `You can only add up to ${maxItems} rows in this table.`,
+                    icon: "info",
+                    confirmButtonText: "OK"
+                });
+                return;
+            }
 
-			// Clone the last row
-			const lastRow = tbody.querySelector("tr:last-child");
-			if (!lastRow) return;
-			// Limpiando select2
-			lastRow.querySelectorAll(".data_selector").forEach(select => {
-				$(select).select2("destroy");
-			});
+            tbody.querySelectorAll("td.td_active").forEach(cell => {
+                cell.classList.remove("td_active");
+            });
 
-			const newRow = lastRow.cloneNode(true);
+            // Clone the last row
+            const lastRow = tbody.querySelector("tr:last-child");
+            if (!lastRow) return;
+            // Limpiando select2
+            lastRow.querySelectorAll(".data_selector").forEach(select => {
+                $(select).select2("destroy");
+            });
 
-			// Clear inputs and spans
-			newRow.querySelectorAll("input").forEach(input => input.value = "");
-			newRow.querySelectorAll("select").forEach(select => select.value = "");
-			newRow.querySelectorAll("textarea").forEach(input => input.value = "");
-			newRow.querySelectorAll(".clearable").forEach(span => span.textContent = "");
+            const newRow = lastRow.cloneNode(true);
 
-			// Valores completos y parciales
-			newRow.querySelectorAll(".complete_value").forEach(div => {
-				div.textContent = "";
-				div.style.display = "none";
-			});
-			newRow.querySelectorAll(".partial_value").forEach(div => div.style.display = "initial");
+            // Clear inputs and spans
+            newRow.querySelectorAll("input").forEach(input => input.value = "");
+            newRow.querySelectorAll("select").forEach(select => select.value = "");
+            newRow.querySelectorAll("textarea").forEach(input => input.value = "");
+            newRow.querySelectorAll(".clearable").forEach(span => span.textContent = "");
 
-			// Append new row
-			tbody.appendChild(newRow);
+            // Valores completos y parciales
+            newRow.querySelectorAll(".complete_value").forEach(div => {
+                div.textContent = "";
+                div.style.display = "none";
+            });
+            newRow.querySelectorAll(".partial_value").forEach(div => div.style.display = "initial");
 
-			// Update row numbers
-			tbody.querySelectorAll(".row_number").forEach((span, i) => {
-				span.textContent = i + 1;
-			});
+            // Append new row
+            tbody.appendChild(newRow);
 
-			tbody.querySelectorAll(".delete_row_icon").forEach(icon => icon.style.visibility = "visible");
+            // Update row numbers
+            tbody.querySelectorAll(".row_number").forEach((span, i) => {
+                span.textContent = i + 1;
+            });
 
-			if(typeof(build_autocomplete) == "function")
-			{
-				build_autocomplete($(newRow));
-			}
-			if(typeof(build_selectors) == "function")
-			{
-				build_selectors();
-			}
-			if(typeof(ReasignEventListeners == "function"))
-			{
-				ReasignEventListeners(newRow);
-			}
-		});
-	});
+            tbody.querySelectorAll(".delete_row_icon").forEach(icon => icon.style.visibility = "visible");
+
+            if (typeof (build_autocomplete) == "function") {
+                build_autocomplete($(newRow));
+            }
+            if (typeof (build_selectors) == "function") {
+                build_selectors();
+            }
+            if (typeof (ReasignEventListeners == "function")) {
+                ReasignEventListeners(newRow);
+            }
+        });
+    });
 });
 
-function PerformTableCalculation()
-{
-	document.querySelectorAll(".items_container").forEach(tbody => {
-		const rowCalcFn = tbody.dataset.rowCalculation;
-		const tableCalcFn = tbody.dataset.tableCalculation;
+function PerformTableCalculation() {
+    document.querySelectorAll(".items_container").forEach(tbody => {
+        const rowCalcFn = tbody.dataset.rowCalculation;
+        const tableCalcFn = tbody.dataset.tableCalculation;
 
-		// Call row calculation
-		if (rowCalcFn && typeof window[rowCalcFn] === "function") {
-			tbody.querySelectorAll("tr").forEach(tr => {
-				window[rowCalcFn](tr);
-			})
-		}
+        // Call row calculation
+        if (rowCalcFn && typeof window[rowCalcFn] === "function") {
+            tbody.querySelectorAll("tr").forEach(tr => {
+                window[rowCalcFn](tr);
+            })
+        }
 
-		// Call table calculation (if defined)
-		if (tableCalcFn && typeof window[tableCalcFn] === "function") {
-			window[tableCalcFn](tbody);
-		}
-	});
+        // Call table calculation (if defined)
+        if (tableCalcFn && typeof window[tableCalcFn] === "function") {
+            window[tableCalcFn](tbody);
+        }
+    });
 }
 
 // Handle delete button clicks for any table with SweetAlert confirmation
-document.addEventListener("click", function(e) {
+document.addEventListener("click", function (e) {
     if (e.target.closest(".delete_row_icon")) {
-		e.preventDefault();
+        e.preventDefault();
         const button = e.target.closest(".delete_row_icon");
         const row = button.closest("tr");
         const tbody = row.closest("tbody");
@@ -169,17 +165,16 @@ document.addEventListener("click", function(e) {
                 // Success feedback
                 // Swal.fire("Deleted!", "The row has been removed.", "success");
 
-				if(tbody.querySelectorAll("tr").length < 2)
-				{
-					tbody.querySelector(".delete_row_icon").style.visibility = "hidden";
-				}
+                if (tbody.querySelectorAll("tr").length < 2) {
+                    tbody.querySelector(".delete_row_icon").style.visibility = "hidden";
+                }
             }
         });
     }
 });
 
 // Handle cell clicks for any table body
-document.addEventListener("click", function(e) {
+document.addEventListener("click", function (e) {
     const td = e.target.closest("td");
     if (!td) return;
 

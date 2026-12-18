@@ -32,25 +32,26 @@ $table_width: 100%;
 $small_button_bg: #d9d9d9;
 $input_bg: #e6e6e6;
 $checkbox_h_bg: #eeeeff;
-@mixin content_section
-{
-	background-color: #ffffff;
+
+@mixin content_section {
+    background-color: #ffffff;
 }
-@mixin link_active_after
-{
-	top: 18px;
-	border-bottom: 10px solid #ffffff;
-	border-left: 10px solid transparent;
-	border-right: 10px solid transparent;
-	left: calc(50% - 10px);
+
+@mixin link_active_after {
+    top: 18px;
+    border-bottom: 10px solid #ffffff;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    left: calc(50% - 10px);
 }
-@mixin main_nav_a
-{
-	display: block;
-	padding: 14px 7px;
-	margin-bottom: 2px;
-	background-color: #56698c;
+
+@mixin main_nav_a {
+    display: block;
+    padding: 14px 7px;
+    margin-bottom: 2px;
+    background-color: #56698c;
 }
+
 @import 'main.scss';
 
 /* **************** Estilos de formulario **************** */

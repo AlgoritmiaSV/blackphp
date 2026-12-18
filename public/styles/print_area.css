@@ -1,115 +1,101 @@
 /*
-	Styles for print area
-	By: Edwin Fajardo
-	Date-time: 2018-05-20 15:22
+    Styles for print area
+    By: Edwin Fajardo
+    Date-time: 2018-05-20 15:22
 */
 
-#print_area
-{
-	width:700px;
-	margin:0px auto;
-	display:none;
+#print_area {
+    width: 700px;
+    margin: 0px auto;
+    display: none;
 }
 
-.data
-{
-	font-weight:bold;
-	display: inline-block;
+.data {
+    font-weight: bold;
+    display: inline-block;
 }
 
-.new_sheet
-{
-	page-break-before:always;
+.new_sheet {
+    page-break-before: always;
 }
 
-@media print
-{
-	header, footer, #main_nav, .filter_options, .no_print
-	{
-		display:none;
-	}
+@media print {
 
-	body
-	{
-		background-color:#ffffff;
-		max-width: 11in;
-	}
+    header,
+    footer,
+    #main_nav,
+    .filter_options,
+    .no_print {
+        display: none;
+    }
 
-	h3
-	{
-		margin: 5px;
-	}
+    body {
+        background-color: #ffffff;
+        max-width: 11in;
+    }
 
-	article
-	{
-		padding: 0px;
-	}
+    h3 {
+        margin: 5px;
+    }
 
-	#container
-	{
-		box-shadow: none;
-		background-color:#ffffff;
-		border-radius: 0px;
-	}
+    article {
+        padding: 0px;
+    }
 
-	.padding_left
-	{
-		padding:0px 0px 0px 20px;
-	}
+    #container {
+        box-shadow: none;
+        background-color: #ffffff;
+        border-radius: 0px;
+    }
 
-	.padding_right
-	{
-		padding:0px 20px 0px 0px;
-	}
+    .padding_left {
+        padding: 0px 0px 0px 20px;
+    }
 
-	#main_content
-	{
-		padding: 0px;
-		overflow: auto;
-		width: 100%;
-	}
+    .padding_right {
+        padding: 0px 20px 0px 0px;
+    }
 
-	.form_content
-	{
-		margin: 0px;
-		border-radius: 0px;
-		box-shadow: none;
-	}
+    #main_content {
+        padding: 0px;
+        overflow: auto;
+        width: 100%;
+    }
 
-	.list_options
-	{
-		display: none;
-	}
+    .form_content {
+        margin: 0px;
+        border-radius: 0px;
+        box-shadow: none;
+    }
 
-	.content-viewer
-	{
-		overflow-x: visible;
-	}
+    .list_options {
+        display: none;
+    }
 
-	.details_content
-	{
-		margin: 0px;
-		box-shadow: none;
-		border-radius: 0px;
-		transition: none;
-	}
+    .content-viewer {
+        overflow-x: visible;
+    }
 
-	.details_body
-	{
-		margin: 0px;
-		padding: 0px;
-	}
+    .details_content {
+        margin: 0px;
+        box-shadow: none;
+        border-radius: 0px;
+        transition: none;
+    }
+
+    .details_body {
+        margin: 0px;
+        padding: 0px;
+    }
 }
 
-@media screen
-{
-	.no_screen
-	{
-		display:none;
-	}
+@media screen {
+    .no_screen {
+        display: none;
+    }
 
-	.padding_left, .padding_right
-	{
-		padding:0px 0px 10px 0px;
-	}
+    .padding_left,
+    .padding_right {
+        padding: 0px 0px 10px 0px;
+    }
 }

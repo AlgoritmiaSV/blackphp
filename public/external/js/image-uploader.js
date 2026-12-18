@@ -72,7 +72,7 @@
         let createContainer = function () {
 
             // Create the image uploader container
-            let $container = $('<div>', {class: 'image-uploader'});
+            let $container = $('<div>', { class: 'image-uploader' });
 
             // Create the input type file and append it to the container
             $input = $('<input>', {
@@ -84,7 +84,7 @@
             }).appendTo($container);
 
             // Create the uploaded images container and append it to the container
-            let $uploadedContainer = $('<div>', {class: 'uploaded'}).appendTo($container),
+            let $uploadedContainer = $('<div>', { class: 'uploaded' }).appendTo($container),
 
                 // Create the text container and append it to the container
                 $textContainer = $('<div>', {
@@ -92,10 +92,10 @@
                 }).appendTo($container),
 
                 // Create the icon and append it to the text container
-                $i = $('<i>', {class: 'iui-cloud-upload'}).appendTo($textContainer),
+                $i = $('<i>', { class: 'iui-cloud-upload' }).appendTo($textContainer),
 
                 // Create the text and append it to the text container
-                $span = $('<span>', {text: plugin.settings.label}).appendTo($textContainer);
+                $span = $('<span>', { text: plugin.settings.label }).appendTo($textContainer);
 
 
             // Listen to container click and trigger input file click
@@ -128,16 +128,16 @@
         let createImg = function (src, id, preloaded) {
 
             // Create the upladed image container
-            let $container = $('<div>', {class: 'uploaded-image'}),
+            let $container = $('<div>', { class: 'uploaded-image' }),
 
                 // Create the img tag
-                $img = $('<img>', {src: src}).appendTo($container),
+                $img = $('<img>', { src: src }).appendTo($container),
 
                 // Create the delete button
-                $button = $('<button>', {class: 'delete-image'}).appendTo($container),
+                $button = $('<button>', { class: 'delete-image' }).appendTo($container),
 
                 // Create the delete icon
-                $i = $('<i>', {class: 'iui-close'}).appendTo($button);
+                $i = $('<i>', { class: 'iui-close' }).appendTo($button);
 
 
             // If the image is preloaded
@@ -282,14 +282,14 @@
 
             if (plugin.settings.extensions.indexOf(file.name.replace(new RegExp('^.*\\.'), '.')) < 0) {
                 //alert(`The file "${file.name}" does not match with the accepted file extensions: "${plugin.settings.extensions.join('", "')}"`);
-				$.jAlert({
-					'title': "Error",
-					'content': `Sólo se admiten archivos con extensiones "${plugin.settings.extensions.join('", "')}"`,
-					'theme': "red",
-					'autofocus': '.jalert_accept',
-					'btns': [
-						{'text':'Aceptar', 'closeAlert':true, 'theme': 'red', 'class': 'jalert_accept'}]
-				});
+                $.jAlert({
+                    'title': "Error",
+                    'content': `Sólo se admiten archivos con extensiones "${plugin.settings.extensions.join('", "')}"`,
+                    'theme': "red",
+                    'autofocus': '.jalert_accept',
+                    'btns': [
+                        { 'text': 'Aceptar', 'closeAlert': true, 'theme': 'red', 'class': 'jalert_accept' }]
+                });
                 return false;
             }
 
@@ -300,14 +300,14 @@
 
             if (plugin.settings.mimes.indexOf(file.type) < 0) {
                 //alert(`The file "${file.name}" does not match with the accepted mime types: "${plugin.settings.mimes.join('", "')}"`);
-				$.jAlert({
-					'title': "Error",
-					'content': `Sólo se admiten los tipos de archivo "${plugin.settings.mimes.join('", "')}"`,
-					'theme': "red",
-					'autofocus': '.jalert_accept',
-					'btns': [
-						{'text':'Aceptar', 'closeAlert':true, 'theme': 'red', 'class': 'jalert_accept'}]
-				});
+                $.jAlert({
+                    'title': "Error",
+                    'content': `Sólo se admiten los tipos de archivo "${plugin.settings.mimes.join('", "')}"`,
+                    'theme': "red",
+                    'autofocus': '.jalert_accept',
+                    'btns': [
+                        { 'text': 'Aceptar', 'closeAlert': true, 'theme': 'red', 'class': 'jalert_accept' }]
+                });
 
                 return false;
             }
@@ -319,14 +319,14 @@
 
             if (file.size > plugin.settings.maxSize) {
                 //alert(`The file "${file.name}" exceeds the maximum size of ${plugin.settings.maxSize / 1024 / 1024}Mb`);
-				$.jAlert({
-					'title': "Error",
-					'content': `Peso máximo de cada archivo ${plugin.settings.maxSize / 1024 / 1024}Mb`,
-					'theme': "red",
-					'autofocus': '.jalert_accept',
-					'btns': [
-						{'text':'Aceptar', 'closeAlert':true, 'theme': 'red', 'class': 'jalert_accept'}]
-				});
+                $.jAlert({
+                    'title': "Error",
+                    'content': `Peso máximo de cada archivo ${plugin.settings.maxSize / 1024 / 1024}Mb`,
+                    'theme': "red",
+                    'autofocus': '.jalert_accept',
+                    'btns': [
+                        { 'text': 'Aceptar', 'closeAlert': true, 'theme': 'red', 'class': 'jalert_accept' }]
+                });
 
                 return false;
             }
@@ -339,14 +339,14 @@
 
             if ((index + dataTransfer.items.length + plugin.settings.preloaded.length) >= plugin.settings.maxFiles) {
                 //alert(`The file "${file.name}" could not be added because the limit of ${plugin.settings.maxFiles} files was reached`);
-				$.jAlert({
-					'title': "Error",
-					'content': `Sólo se pueden subir ${plugin.settings.maxFiles} imágenes`,
-					'theme': "red",
-					'autofocus': '.jalert_accept',
-					'btns': [
-						{'text':'Aceptar', 'closeAlert':true, 'theme': 'red', 'class': 'jalert_accept'}]
-				});
+                $.jAlert({
+                    'title': "Error",
+                    'content': `Sólo se pueden subir ${plugin.settings.maxFiles} imágenes`,
+                    'theme': "red",
+                    'autofocus': '.jalert_accept',
+                    'btns': [
+                        { 'text': 'Aceptar', 'closeAlert': true, 'theme': 'red', 'class': 'jalert_accept' }]
+                });
                 return false;
             }
 

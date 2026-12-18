@@ -1,37 +1,32 @@
 /*
-	PrintThis CSS
-	By: Edwin Fajardo
-	Date-Time: 2021-08-08 17:21
+    PrintThis CSS
+    By: Edwin Fajardo
+    Date-Time: 2021-08-08 17:21
 */
-.currency
-{
-	min-width: auto !important;
+.currency {
+    min-width: auto !important;
 }
 
-*:before, *:after
-{
-	content: "" !important;
+*:before,
+*:after {
+    content: "" !important;
 }
 
-@page
-{
-	margin: 1.5cm 1cm;
-	size: landscape;
+@page {
+    margin: 1.5cm 1cm;
+    size: landscape;
 }
 
 @media print {
-	table tfoot
-	{
-		display: table-row-group;
-	}
+    table tfoot {
+        display: table-row-group;
+    }
 
-	@page
-	{
-		@bottom-center
-		{
-			content: "Página " counter(page) " de " counter(pages);
-			font-size: 10pt;
-			color: #666;
-		}
-	}
+    @page {
+        @bottom-center {
+            content: "Página " counter(page) " de " counter(pages);
+            font-size: 10pt;
+            color: #666;
+        }
+    }
 }

@@ -1,57 +1,57 @@
 <div class="content_viewer">
-	<div class="form_content medium_form">
-		<form action="SaveEntity" data-reset="{{ module }}/" enctype="multipart/form-data">
-			<div class="form_title">
-				_(Entity data)
-				<a class="close_form" href="#"><img src="public/images/close.png"></a>
-			</div>
-			<div class="form_body">
-				<input type="hidden" name="entity_id" class="update_input">
-				<div class="form_entry">
-					<label>_(Entity name):</label>
-					<input name="entity_name" maxlength="64" class="update_input">
-				</div>
-				<div class="form_entry">
-					<label>_(Slogan):</label>
-					<input name="entity_slogan" maxlength="128" class="update_input">
-				</div>
-				<p>_(Entity logo):</p>
-				<div class="logo_preview_container">
-					<div class="drop">
-						<div class="uploader">
-							<label class="drop-label">Logo</label>
-							<input type="file" class="image-upload" name="logo" accept="image/*">
-						</div>
-						<div class="image-preview">
-							<img src="{{ entity_logo }}" alt="Logo">
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="form_foot">
-				<span class="button_group">
-					<button class="blue_button" type="submit">
-						<img src="public/images/outline/save.png" class="x-small_icon">
-						_(Save)
-					</button>
-					<button class="grey_button cancel_button" type="reset">
-						<img src="public/images/outline/cancel.png" class="x-small_icon">
-						_(Cancel)
-					</button>
-				</span>
-			</div>
-		</form>
-		<div class="sending">
-			<img src="public/images/loading.gif" class="small_icon">
-			<span>_(Saving)...</span>
-		</div>
-		<div class="error">
-			<img src="public/images/error.png" class="small_icon">
-			<span>_(Failed to save)</span>
-		</div>
-		<div class="success">
-			<img src="public/images/success.png" class="small_icon">
-			<span>_(Success)</span>
-		</div>
-	</div>
+    <div class="form_content medium_form">
+        <form action="SaveEntity" data-reset="{{ module }}/" enctype="multipart/form-data">
+            <div class="form_title">
+                _(Entity data)
+                <a class="close_form" href="#"><img src="public/images/close.png"></a>
+            </div>
+            <div class="form_body">
+                <input type="hidden" name="entity_id" class="update_input">
+                <div class="form_entry">
+                    <label>_(Entity name):</label>
+                    <input name="entity_name" maxlength="64" class="update_input">
+                </div>
+                <div class="form_entry">
+                    <label>_(Slogan):</label>
+                    <input name="entity_slogan" maxlength="128" class="update_input">
+                </div>
+                <p>_(Entity logo):</p>
+                <div class="logo_preview_container">
+                    <div class="drop">
+                        <div class="uploader">
+                            <label class="drop-label">Logo</label>
+                            <input type="file" class="image-upload" name="logo" accept="image/*">
+                        </div>
+                        <div class="image-preview">
+                            <img src="{{ entity_logo }}" alt="Logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form_foot">
+                <span class="button_group">
+                    <button class="blue_button" type="submit">
+                        <img src="public/images/outline/save.png" class="x-small_icon">
+                        _(Save)
+                    </button>
+                    <button class="grey_button cancel_button" type="reset">
+                        <img src="public/images/outline/cancel.png" class="x-small_icon">
+                        _(Cancel)
+                    </button>
+                </span>
+            </div>
+        </form>
+        <div class="sending">
+            <img src="public/images/loading.gif" class="small_icon">
+            <span>_(Saving)...</span>
+        </div>
+        <div class="error">
+            <img src="public/images/error.png" class="small_icon">
+            <span>_(Failed to save)</span>
+        </div>
+        <div class="success">
+            <img src="public/images/success.png" class="small_icon">
+            <span>_(Success)</span>
+        </div>
+    </div>
 </div>

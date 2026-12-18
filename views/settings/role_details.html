@@ -1,62 +1,62 @@
 {{ print_header }}
 <div class="details_content">
-	<!-- embedded -->
-	<div class="details_title no_print">
-		_(Role details)
-		<a class="close_details" href="#"><img src="public/images/close.png"></a>
-	</div>
-	<!-- /embedded -->
-	<div class="details_body">
-		<table class="data_sheet_table">
-			<tr>
-				<td class="data_sheet_field">_(Role name):</td>
-				<td>{{ role_name }}</td>
-			</tr>
-			<tr>
-				<td class="data_sheet_field">_(Users):</td>
-				<td>{{ users }}</td>
-			</tr>
-		</table>
-		<p>_(Permissions):</p>
-		<table class="data_sheet_table">
-			<thead>
-				<tr>
-					<th>_(Element)</th>
-					<th class="smallest_cell">_(Read)</th>
-					<th class="smallest_cell">_(Create)</th>
-					<th class="smallest_cell">_(Update)</th>
-					<th class="smallest_cell">_(Delete)</th>
-				</tr>
-			</thead>
-			<tbody>
-				{{ modules }}
-			</tbody>
-		</table>
-	</div>
-	<div class="details_users no_print">
-		<!-- created -->
-		_(Created by): {{ cr_user_name }}, _(timeon) {{ cr_time }}<br>
-		<!-- /created -->
-		<!-- edited -->
-		_(Last edition by): {{ ed_user_name }}, _(timeon) {{ ed_time }}
-		<!-- /edited -->
-	</div>
-	<div class="details_foot no_print">
-		<span class="button_group">
-			<!-- self -->
-			<button class="delete_button red_button" data-url="{{ module }}/DeleteRole" data-next="{{ module }}/Roles" data-confirmation-title="_(Confirm)" data-confirmation-text="_(Are you sure you want to delete this record?)" data-confirm-button-text="_(Yes)" data-cancel-button-text="_(No)">
-				<img src="public/images/outline/delete.png" class="x-small_icon">
-				_(Delete)
-			</button>
-			<button class="blue_button link_button" data-href="{{ module }}/EditRole/{{ role_id }}/">
-				<img src="public/images/outline/edit.png" class="x-small_icon">
-				_(Edit)
-			</button>
-			<!-- /self -->
-			<button class="blue_button print_button" data-print=".details_body">
-				<img src="public/images/outline/print.png" class="x-small_icon">
-				_(Print)
-			</button>
-		</span>
-	</div>
+    <!-- embedded -->
+    <div class="details_title no_print">
+        _(Role details)
+        <a class="close_details" href="#"><img src="public/images/close.png"></a>
+    </div>
+    <!-- /embedded -->
+    <div class="details_body">
+        <table class="data_sheet_table">
+            <tr>
+                <td class="data_sheet_field">_(Role name):</td>
+                <td>{{ role_name }}</td>
+            </tr>
+            <tr>
+                <td class="data_sheet_field">_(Users):</td>
+                <td>{{ users }}</td>
+            </tr>
+        </table>
+        <p>_(Permissions):</p>
+        <table class="data_sheet_table">
+            <thead>
+                <tr>
+                    <th>_(Element)</th>
+                    <th class="smallest_cell">_(Read)</th>
+                    <th class="smallest_cell">_(Create)</th>
+                    <th class="smallest_cell">_(Update)</th>
+                    <th class="smallest_cell">_(Delete)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ modules }}
+            </tbody>
+        </table>
+    </div>
+    <div class="details_users no_print">
+        <!-- created -->
+        _(Created by): {{ cr_user_name }}, _(timeon) {{ cr_time }}<br>
+        <!-- /created -->
+        <!-- edited -->
+        _(Last edition by): {{ ed_user_name }}, _(timeon) {{ ed_time }}
+        <!-- /edited -->
+    </div>
+    <div class="details_foot no_print">
+        <span class="button_group">
+            <!-- self -->
+            <button class="delete_button red_button" data-url="{{ module }}/DeleteRole" data-next="{{ module }}/Roles" data-confirmation-title="_(Confirm)" data-confirmation-text="_(Are you sure you want to delete this record?)" data-confirm-button-text="_(Yes)" data-cancel-button-text="_(No)">
+                <img src="public/images/outline/delete.png" class="x-small_icon">
+                _(Delete)
+            </button>
+            <button class="blue_button link_button" data-href="{{ module }}/EditRole/{{ role_id }}/">
+                <img src="public/images/outline/edit.png" class="x-small_icon">
+                _(Edit)
+            </button>
+            <!-- /self -->
+            <button class="blue_button print_button" data-print=".details_body">
+                <img src="public/images/outline/print.png" class="x-small_icon">
+                _(Print)
+            </button>
+        </span>
+    </div>
 </div>

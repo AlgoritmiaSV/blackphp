@@ -1,80 +1,80 @@
 <div class="content_viewer">
-	<div class="form_content medium_form">
-		<form action="SaveUser" data-reset="{{ module }}/Users">
-			<div class="form_title">
-				_(Edit user)
-				<a class="close_form" href="#"><img src="public/images/close.png"></a>
-			</div>
-			<div class="form_body">
-				<input type="hidden" name="user_id" class="update_input">
-				<div class="form_entry">
-					<label>_(Complete name):</label>
-					<input type="text" name="user_name" maxlength="64" class="update_input" required>
-				</div>
-				<div class="form_entry">
-					<label>_(User):</label>
-					<!-- edition -->
-					<input type="text" name="nickname" class="update_input" readonly>
-					<!-- /edition -->
-					<!-- creation -->
-					<input type="text" name="nickname" minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" required>
-					<!-- /creation -->
-				</div>
-				<div class="form_entry">
-					<label>_(Password):</label>
-					<input type="password" name="password" maxlength="32">
-				</div>
-				<div class="form_entry">
-					<label>_(Confirm password):</label>
-					<input type="password" name="confirm_password" maxlength="32">
-				</div>
-				<div class="form_message">
-					_(Password must contain at least):<br>
-					_(One lowercase letter)<br>
-					_(One uppercase letter)<br>
-					_(One digit)<br>
-					_(One special character)<br>
-					<!-- edition -->
-					<br>_(To keep the old password, leave the fields empty)
-					<!-- /edition -->
-				</div>
-				<!-- no_self -->
-				<div class="form_entry">
-					<label>_(Role)</label>
-					<select class="data_selector update_input" name="role_id" data-source="roles" data-search="false" data-placeholder="_(Select)"></select>
-				</div>
-				<!-- /no_self -->
-			</div>
-			<div class="form_foot">
-				<span class="button_group">
-					<!-- no_self --><!-- edition -->
-					<button class="red_button delete_button" type="button" data-url="{{ module }}/DeleteUser/" data-next="{{ module }}/Users/" data-confirmation-title="_(Confirm)" data-confirmation-text="_(Are you sure you want to delete this record?)" data-confirm-button-text="_(Yes)" data-cancel-button-text="_(No)">
-						<img src="public/images/outline/delete.png" class="x-small_icon">
-						_(Delete)
-					</button>
-					<!-- /no_self --><!-- /edition -->
-					<button class="blue_button" type="submit">
-						<img src="public/images/outline/save.png" class="x-small_icon">
-						_(Save)
-					</button>
-					<button class="grey_button cancel_button" type="reset">
-						<img src="public/images/outline/cancel.png" class="x-small_icon">
-						_(Cancel)
-					</button>
-				</span>
-			</div>
-		</form>
-		<div class="sending">
-			<img src="public/images/loading.gif" class="small_icon">
-			<span>_(Saving)...</span>
-		</div>
-		<div class="error">
-			<img src="public/images/error.png" class="small_icon">
-			<span>_(Failed to save)</span>
-		</div>
-		<div class="success">
-			<img src="public/images/success.png" class="small_icon">
-			<span>_(Success)</span>
-		</div>
-	</div>
+    <div class="form_content medium_form">
+        <form action="SaveUser" data-reset="{{ module }}/Users">
+            <div class="form_title">
+                _(Edit user)
+                <a class="close_form" href="#"><img src="public/images/close.png"></a>
+            </div>
+            <div class="form_body">
+                <input type="hidden" name="user_id" class="update_input">
+                <div class="form_entry">
+                    <label>_(Complete name):</label>
+                    <input type="text" name="user_name" maxlength="64" class="update_input" required>
+                </div>
+                <div class="form_entry">
+                    <label>_(User):</label>
+                    <!-- edition -->
+                    <input type="text" name="nickname" class="update_input" readonly>
+                    <!-- /edition -->
+                    <!-- creation -->
+                    <input type="text" name="nickname" minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" required>
+                    <!-- /creation -->
+                </div>
+                <div class="form_entry">
+                    <label>_(Password):</label>
+                    <input type="password" name="password" maxlength="32">
+                </div>
+                <div class="form_entry">
+                    <label>_(Confirm password):</label>
+                    <input type="password" name="confirm_password" maxlength="32">
+                </div>
+                <div class="form_message">
+                    _(Password must contain at least):<br>
+                    _(One lowercase letter)<br>
+                    _(One uppercase letter)<br>
+                    _(One digit)<br>
+                    _(One special character)<br>
+                    <!-- edition -->
+                    <br>_(To keep the old password, leave the fields empty)
+                    <!-- /edition -->
+                </div>
+                <!-- no_self -->
+                <div class="form_entry">
+                    <label>_(Role)</label>
+                    <select class="data_selector update_input" name="role_id" data-source="roles" data-search="false" data-placeholder="_(Select)"></select>
+                </div>
+                <!-- /no_self -->
+            </div>
+            <div class="form_foot">
+                <span class="button_group">
+                    <!-- no_self --><!-- edition -->
+                    <button class="red_button delete_button" type="button" data-url="{{ module }}/DeleteUser/" data-next="{{ module }}/Users/" data-confirmation-title="_(Confirm)" data-confirmation-text="_(Are you sure you want to delete this record?)" data-confirm-button-text="_(Yes)" data-cancel-button-text="_(No)">
+                        <img src="public/images/outline/delete.png" class="x-small_icon">
+                        _(Delete)
+                    </button>
+                    <!-- /no_self --><!-- /edition -->
+                    <button class="blue_button" type="submit">
+                        <img src="public/images/outline/save.png" class="x-small_icon">
+                        _(Save)
+                    </button>
+                    <button class="grey_button cancel_button" type="reset">
+                        <img src="public/images/outline/cancel.png" class="x-small_icon">
+                        _(Cancel)
+                    </button>
+                </span>
+            </div>
+        </form>
+        <div class="sending">
+            <img src="public/images/loading.gif" class="small_icon">
+            <span>_(Saving)...</span>
+        </div>
+        <div class="error">
+            <img src="public/images/error.png" class="small_icon">
+            <span>_(Failed to save)</span>
+        </div>
+        <div class="success">
+            <img src="public/images/success.png" class="small_icon">
+            <span>_(Success)</span>
+        </div>
+    </div>
 </div>

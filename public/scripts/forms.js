@@ -406,7 +406,12 @@ $(function () {
                             }
                             if (json.actions.redirect && json.actions.redirect != null && json.actions.redirect != "") {
                                 reset_last_form(json);
-                                location.href = json.actions.redirect;
+                                if (json.actions.redirect == 'back') {
+                                    history.back();
+                                }
+                                else {
+                                    location.href = json.actions.redirect;
+                                }
                             }
                         },
                         'confirmButtonText': json.accept || 'Accept'
@@ -414,7 +419,12 @@ $(function () {
                 } else {
                     if (json.actions.redirect && json.actions.redirect != null && json.actions.redirect != "") {
                         reset_last_form(json);
-                        location.href = json.actions.redirect;
+                        if (json.actions.redirect == 'back') {
+                            history.back();
+                        }
+                        else {
+                            location.href = json.actions.redirect;
+                        }
                     }
                     else if (json.actions.reload) {
                         location.reload();

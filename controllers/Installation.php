@@ -33,8 +33,8 @@ class Installation extends Controller
     {
         parent::__construct();
         $this->module = get_class($this);
-        $this->view->data["module"] = $this->module;
-        $this->view->data["nav"] = empty(Session::get("entity/entity_id")) ? "" : $this->view->render("installation/nav", true);
+        $this->view->data['module'] = $this->module;
+        $this->view->data['nav'] = empty(Session::get("entity/entity_id")) ? "" : $this->view->render("installation/nav", true);
     }
 
     ################################ VISTAS
@@ -63,11 +63,11 @@ class Installation extends Controller
      */
     function GetStarted()
     {
-        $this->view->data["title"] = _("Start");
+        $this->view->data['title'] = _("Start");
         $this->view->standard_error();
-        $this->view->data["nav"] = "";
-        $this->view->data["welcome"] = sprintf(_("Welcome to %s!"), Session::get("system/app_name"));
-        $this->view->data["content"] = $this->view->render("installation/install_missing_conf", true);
+        $this->view->data['nav'] = "";
+        $this->view->data['welcome'] = sprintf(_("Welcome to %s!"), Session::get("system/app_name"));
+        $this->view->data['content'] = $this->view->render("installation/install_missing_conf", true);
         $this->view->render('main');
     }
 
@@ -81,10 +81,10 @@ class Installation extends Controller
     function AppInfo()
     {
         $this->InstallerRequired();
-        $this->view->data["title"] = _("App info");
+        $this->view->data['title'] = _("App info");
         $this->view->standard_error();
-        $this->view->data["text"] = file_get_contents("app_info.json");
-        $this->view->data["content"] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['text'] = file_get_contents("app_info.json");
+        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
         $this->view->render('main');
     }
 
@@ -98,10 +98,10 @@ class Installation extends Controller
     function SessionData()
     {
         $this->InstallerRequired();
-        $this->view->data["title"] = _("Session data");
+        $this->view->data['title'] = _("Session data");
         $this->view->standard_error();
-        $this->view->data["text"] = json_encode($_SESSION, JSON_PRETTY_PRINT);
-        $this->view->data["content"] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['text'] = json_encode($_SESSION, JSON_PRETTY_PRINT);
+        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
         $this->view->render('main');
     }
 
@@ -115,10 +115,10 @@ class Installation extends Controller
     public function PHPInfo()
     {
         $this->InstallerRequired();
-        $this->view->data["title"] = _("PHP info");
+        $this->view->data['title'] = _("PHP info");
         $this->view->standard_details();
-        $this->view->data["content_id"] = "php_info";
-        $this->view->data["content"] = $this->view->render("content_loader", true);
+        $this->view->data['content_id'] = "php_info";
+        $this->view->data['content'] = $this->view->render("content_loader", true);
         $this->view->render('main');
     }
 
@@ -132,7 +132,7 @@ class Installation extends Controller
     function Summary()
     {
         $this->InstallerRequired();
-        $this->view->data["title"] = _("Summary");
+        $this->view->data['title'] = _("Summary");
         $this->view->standard_error();
         /** Directorio inicial */
         $init_directory = ".";
@@ -142,7 +142,7 @@ class Installation extends Controller
         #--------------------------------------------------------------------------
         $folders = array(".");
         $this->add_folders(".", $folders);
-        $self = "./" . pathinfo($_SERVER["PHP_SELF"], PATHINFO_BASENAME);
+        $self = "./" . pathinfo($_SERVER['PHP_SELF'], PATHINFO_BASENAME);
         $text = "";
         $text .= "\r\n            DETAILS OF SITE\r\n";
         $text .= "    Generated " . Date("Y-m-d H:i:s", time() + $time_diff) . "\r\n";
@@ -231,22 +231,22 @@ class Installation extends Controller
         foreach ($type_lines as $key => $total) {
             $text .= $key . (strlen($key) > 7 ? "\t" : "\t\t") . $total . "\r\n";
         }
-        $this->view->data["text"] = $text;
-        $this->view->data["content"] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['text'] = $text;
+        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
         $this->view->render('main');
     }
 
     public function ErrorLog()
     {
         $this->InstallerRequired();
-        $this->view->data["title"] = _("Error log");
+        $this->view->data['title'] = _("Error log");
         $this->view->standard_error();
         $text = "No errors found!";
         if (file_exists("error_log")) {
             $text = file_get_contents("error_log");
         }
-        $this->view->data["text"] = $text;
-        $this->view->data["content"] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['text'] = $text;
+        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
         $this->view->render('main');
     }
 
@@ -264,14 +264,14 @@ class Installation extends Controller
         if (Session::get("entity/entity_id") != null) {
             $entity = installationDataModel::get()
                 ->toArray();
-            $data["formData"] = $entity;
-            $data["check"] = [
-                "modules" => entityModulesModel::select("module_id AS id")
+            $data['formData'] = $entity;
+            $data['check'] = [
+                'modules' => entityModulesModel::select("module_id AS id")
                     ->getAll(),
-                "methods" => entityMethodsModel::select("method_id AS id")
+                'methods' => entityMethodsModel::select("method_id AS id")
                     ->getAll()
             ];
-            $admin_role = rolesModel::find($entity["admin_role"]);
+            $admin_role = rolesModel::find($entity['admin_role']);
             if ($admin_role->exists()) {
                 $read = [];
                 $create = [];
@@ -281,33 +281,33 @@ class Installation extends Controller
                     ->getAll();
                 foreach ($elements as &$element) {
                     if ((intval($element->getPermissions()) & 8) != 0) {
-                        $read[] = ["id" => $element->getElementId()];
+                        $read[] = ['id' => $element->getElementId()];
                     }
                     if ((intval($element->getPermissions()) & 4) != 0) {
-                        $create[] = ["id" => $element->getElementId()];
+                        $create[] = ['id' => $element->getElementId()];
                     }
                     if ((intval($element->getPermissions()) & 2) != 0) {
-                        $update[] = ["id" => $element->getElementId()];
+                        $update[] = ['id' => $element->getElementId()];
                     }
                     if ((intval($element->getPermissions()) & 1) != 0) {
-                        $delete[] = ["id" => $element->getElementId()];
+                        $delete[] = ['id' => $element->getElementId()];
                     }
-                    $data["check"]["read"] = $read;
-                    $data["check"]["create"] = $create;
-                    $data["check"]["update"] = $update;
-                    $data["check"]["delete"] = $delete;
+                    $data['check']['read'] = $read;
+                    $data['check']['create'] = $create;
+                    $data['check']['update'] = $update;
+                    $data['check']['delete'] = $delete;
                 }
                 unset($element);
             } else {
-                $data["check"]["read"] = appElementsModel::select("element_id AS id")
+                $data['check']['read'] = appElementsModel::select("element_id AS id")
                     ->getAll();
-                $data["check"]["create"] = appElementsModel::select("element_id AS id")
+                $data['check']['create'] = appElementsModel::select("element_id AS id")
                     ->where("is_creatable", 1)
                     ->getAll();
-                $data["check"]["update"] = appElementsModel::select("element_id AS id")
+                $data['check']['update'] = appElementsModel::select("element_id AS id")
                     ->where("is_updatable", 1)
                     ->getAll();
-                $data["check"]["delete"] = appElementsModel::select("element_id AS id")
+                $data['check']['delete'] = appElementsModel::select("element_id AS id")
                     ->where("is_deletable", 1)
                     ->getAll();
             }
@@ -326,21 +326,21 @@ class Installation extends Controller
     public function TestAuthorization()
     {
         $request = http::getRequestData();
-        if (empty($request["nickname"]) || empty($request["password"])) {
+        if (empty($request['nickname']) || empty($request['password'])) {
             ApiResponse::error(
                 code: "REQUIRED_FIELD",
                 title: _("Error"),
                 message: _("Enter your installer user and password")
             );
         }
-        $installer = appInstallersModel::where("installer_nickname", $_POST["nickname"])
+        $installer = appInstallersModel::where("installer_nickname", $_POST['nickname'])
             ->get();
-        if (password_verify($_POST["password"], $installer->getInstallerPassword())) {
+        if (password_verify($_POST['password'], $installer->getInstallerPassword())) {
             Session::set("authorization_code", true);
             Session::set("installer_id", $installer->getInstallerId());
             ApiResponse::success(
                 actions: [
-                    "reload" => true
+                    'reload' => true
                 ]
             );
         } else {
@@ -379,10 +379,10 @@ class Installation extends Controller
     {
         # Validar si el sistema permite el registro de nuevas entidades
         if (Session::get("entity/entity_id") == null && CREATE_ENTITY != "OPEN") {
-            $this->view->data["title"] = _("Installation");
+            $this->view->data['title'] = _("Installation");
             $this->view->standard_error();
-            $this->view->data["nav"] = "";
-            $this->view->data["content"] = $this->view->render("installation/closed", true);
+            $this->view->data['nav'] = "";
+            $this->view->data['content'] = $this->view->render("installation/closed", true);
             $this->view->render('main');
             exit();
         }
@@ -397,10 +397,10 @@ class Installation extends Controller
             } elseif ($type == 'internal') {
                 $this->view->render("main/error");
             } else {
-                $this->view->data["title"] = _("Log in");
+                $this->view->data['title'] = _("Log in");
                 $this->view->standard_form();
-                $this->view->data["nav"] = "";
-                $this->view->data["content"] = $this->view->render("installation/install_login", true);
+                $this->view->data['nav'] = "";
+                $this->view->data['content'] = $this->view->render("installation/install_login", true);
                 $this->view->render('main');
             }
             exit();

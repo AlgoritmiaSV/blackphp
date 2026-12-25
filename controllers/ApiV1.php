@@ -27,13 +27,13 @@ class Apiv1 extends Controller
     {
         parent::__construct();
         $this->module = get_class($this);
-        $this->view->data["module"] = $this->module;
+        $this->view->data['module'] = $this->module;
     }
 
     public function index()
     {
         ApiResponse::error(
-            code: "ENDPOINT_NOT_FOUND",
+            code: 'ENDPOINT_NOT_FOUND',
             title: _("Error"),
             message: _("Bad request")
         );

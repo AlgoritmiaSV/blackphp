@@ -11,10 +11,10 @@ trait Preferences
     public function Preferences()
     {
         $this->check_permissions("read", "preferences");
-        $this->view->data["title"] = _("Preferences");
+        $this->view->data['title'] = _("Preferences");
         $this->view->standard_form();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
-        $this->view->data["config_modules"] = array();
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['config_modules'] = array();
 
         $categories = appOptionCategoriesModel::getAll();
 
@@ -36,30 +36,30 @@ trait Preferences
                 ->where("option_type", 4)
                 ->getAllArray();
             foreach ($switches as &$item) {
-                $item["option_description"] = _($item["option_description"]);
+                $item['option_description'] = _($item['option_description']);
             }
             foreach ($fields as &$item) {
-                $item["option_description"] = _($item["option_description"]);
+                $item['option_description'] = _($item['option_description']);
             }
             foreach ($selectors as &$item) {
-                $item["option_description"] = _($item["option_description"]);
+                $item['option_description'] = _($item['option_description']);
             }
             foreach ($numbers as &$item) {
-                $item["option_description"] = _($item["option_description"]);
+                $item['option_description'] = _($item['option_description']);
             }
             unset($item);
             if (count($switches) + count($fields) + count($selectors) + count($numbers) > 0) {
-                $this->view->data["switches"] = $switches;
-                $this->view->data["fields"] = $fields;
-                $this->view->data["selectors"] = $selectors;
-                $this->view->data["numbers"] = $numbers;
-                $this->view->data["config_modules"][] = [
-                    "module_name" => $category->getCategoryName(),
-                    "preferences" => $this->view->render("settings/preference_item", true)
+                $this->view->data['switches'] = $switches;
+                $this->view->data['fields'] = $fields;
+                $this->view->data['selectors'] = $selectors;
+                $this->view->data['numbers'] = $numbers;
+                $this->view->data['config_modules'][] = [
+                    'module_name' => $category->getCategoryName(),
+                    'preferences' => $this->view->render("settings/preference_item", true)
                 ];
             }
         }
-        $this->view->data["content"] = $this->view->render("settings/preferences", true);
+        $this->view->data['content'] = $this->view->render("settings/preferences", true);
         $this->view->render('main');
     }
 
@@ -77,7 +77,7 @@ trait Preferences
             ->where("option_type", 1)
             ->getAll();
         entityOptionsModel::whereIn(array_column($app_options, "option_id"), "option_id")
-            ->update(array("option_value" => 0));
+            ->update(array('option_value' => 0));
         foreach ($_POST as $key => $value) {
             $option = appOptionsModel::where("option_key", $key)
                 ->get();
@@ -85,9 +85,9 @@ trait Preferences
                 ->get();
             if ($entity_option->getOptionValue() != $value) {
                 $entity_option->set([
-                    "option_value" => $value,
-                    "edition_user" => Session::get("user/user_id"),
-                    "edition_time" => Date("Y-m-d H:i:s")
+                    'option_value' => $value,
+                    'edition_user' => Session::get("user/user_id"),
+                    'edition_time' => Date("Y-m-d H:i:s")
                 ])->save();
             }
         }
@@ -98,7 +98,7 @@ trait Preferences
             ->getAll();
         $options = array();
         foreach ($option_list as $item) {
-            $options[$item["option_key"]] = $item["option_value"];
+            $options[$item['option_key']] = $item['option_value'];
         }
         Session::set("options", $options);
 
@@ -107,7 +107,7 @@ trait Preferences
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: [
-                "reset" => false
+                'reset' => false
             ]
         );
     }

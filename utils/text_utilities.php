@@ -211,7 +211,7 @@ class text_utilities
         if (empty($format)) {
             $length = strlen($number);
             foreach ($formats as $key => $f) {
-                if ($length == $f["size"]) {
+                if ($length == $f['size']) {
                     $format = $key;
                     break;
                 }
@@ -220,14 +220,14 @@ class text_utilities
         if (!isset($formats[$format])) {
             return "Format not exists";
         }
-        if (strlen($number) != $formats[$format]["size"]) {
+        if (strlen($number) != $formats[$format]['size']) {
             if ($format == "nrc" && strlen($number) > 1) {
-                $formats[$format]["format"] = (strlen($number) - 1) . "-1";
+                $formats[$format]['format'] = (strlen($number) - 1) . "-1";
             } else {
                 return $number;
             }
         }
-        $digits = str_split($formats[$format]["format"]);
+        $digits = str_split($formats[$format]['format']);
         $offset = 0;
         $str = "";
         foreach ($digits as $digit) {

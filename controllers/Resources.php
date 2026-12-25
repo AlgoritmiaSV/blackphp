@@ -16,17 +16,17 @@ class Resources extends Controller
 
     public function index()
     {
-        $this->view->data["title"] = _("Not authorized");
+        $this->view->data['title'] = _("Not authorized");
         $this->view->standard_error();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
-        $this->view->data["content"] = $this->view->render("main/forbidden", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['content'] = $this->view->render("main/forbidden", true);
         $this->view->render('main');
     }
 
     public function KeepAlive()
     {
         ApiResponse::success(data: [
-            "alive" => Session::get("user/user_id") != null
+            'alive' => Session::get("user/user_id") != null
         ]);
     }
 
@@ -37,7 +37,7 @@ class Resources extends Controller
             $age = Dates::age($date);
         }
         ApiResponse::success(data: [
-            "age" => $age
+            'age' => $age
         ]);
     }
 
@@ -45,16 +45,16 @@ class Resources extends Controller
     {
         $manifest = json_decode(file_get_contents("public/manifest.json"), true);
         $entity = Session::get("entity");
-        if (!empty($entity["app_name"])) {
-            $manifest["name"] = $entity["app_name"];
-            $manifest["short_name"] = $entity["app_name"];
+        if (!empty($entity['app_name'])) {
+            $manifest['name'] = $entity['app_name'];
+            $manifest['short_name'] = $entity['app_name'];
         }
         http::json($manifest);
     }
 
     function DownloadFile()
     {
-        $filePath = $_GET["path"];
+        $filePath = $_GET['path'];
         if (!file_exists($filePath)) {
             header("HTTP/1.0 404 Not Found");
             exit("File not found.");

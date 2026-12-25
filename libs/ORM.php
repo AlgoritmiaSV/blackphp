@@ -217,8 +217,8 @@ trait ORM
         $now = Date("Y-m-d H:i:s");
         if (self::$_timestamps) {
             $user_id = empty(Session::get("user/user_id")) ? 0 : Session::get("user/user_id");
-            $data["edition_user"] = $user_id;
-            $data["edition_time"] = $now;
+            $data['edition_user'] = $user_id;
+            $data['edition_time'] = $now;
         }
         $sth = null;
         $table_name = self::$_table_name;
@@ -740,7 +740,7 @@ trait ORM
     {
         self::$_select = array("COUNT(*) AS total");
         $result = self::get();
-        return $result["total"];
+        return $result['total'];
     }
 
     /**
@@ -837,7 +837,7 @@ trait ORM
         $sth = self::$_db->prepare("SELECT FOUND_ROWS() as frows");
         $sth->execute();
         $rows = $sth->fetch(PDO::FETCH_ASSOC);
-        return $rows["frows"];
+        return $rows['frows'];
     }
 
     /**

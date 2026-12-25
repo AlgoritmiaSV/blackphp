@@ -39,8 +39,8 @@ trait Users
             $user->setPasswordHash(password_hash($password, PASSWORD_BCRYPT));
             $user->save();
             $passwords[] = [
-                "user" => $user->getNickname(),
-                "password" => $password
+                'user' => $user->getNickname(),
+                'password' => $password
             ];
         }
         http::json($passwords);

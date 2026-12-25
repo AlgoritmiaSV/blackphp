@@ -11,12 +11,12 @@ trait Roles
     public function Roles()
     {
         $this->check_permissions("read", "roles");
-        $this->view->data["title"] = _("Roles");
+        $this->view->data['title'] = _("Roles");
         $this->view->standard_list();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
-        $this->view->data["print_title"] = _("Roles");
-        $this->view->data["print_header"] = $this->view->render("main/" . Session::get("options/page_header"), true);
-        $this->view->data["content"] = $this->view->render("settings/role_list", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['print_title'] = _("Roles");
+        $this->view->data['print_header'] = $this->view->render("main/" . Session::get("options/page_header"), true);
+        $this->view->data['content'] = $this->view->render("settings/role_list", true);
         $this->view->render('main');
     }
 
@@ -32,9 +32,9 @@ trait Roles
     public function NewRole()
     {
         $this->check_permissions("create", "roles");
-        $this->view->data["title"] = _("New role");
+        $this->view->data['title'] = _("New role");
         $this->view->standard_form();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
         $this->view->restrict[] = "edition";
 
         $role_elements = "";
@@ -43,30 +43,30 @@ trait Roles
             $elements = appElementsModel::where("module_id", $module->getModuleId())
                 ->getAllArray();
             foreach ($elements as &$element) {
-                $element["element_name"] = _($element["element_name"]);
-                $permissions = Session::get("permissions/" . $element["element_key"]);
+                $element['element_name'] = _($element['element_name']);
+                $permissions = Session::get("permissions/" . $element['element_key']);
                 if ((8 & intval($permissions)) == 0) {
-                    $element["readable"] = "disabled";
+                    $element['readable'] = "disabled";
                 }
-                if ($element["is_creatable"] == 0 || (4 & intval($permissions)) == 0) {
-                    $element["creatable"] = "disabled";
+                if ($element['is_creatable'] == 0 || (4 & intval($permissions)) == 0) {
+                    $element['creatable'] = "disabled";
                 }
-                if ($element["is_updatable"] == 0 || (2 & intval($permissions)) == 0) {
-                    $element["updatable"] = "disabled";
+                if ($element['is_updatable'] == 0 || (2 & intval($permissions)) == 0) {
+                    $element['updatable'] = "disabled";
                 }
-                if ($element["is_deletable"] == 0 || (1 & intval($permissions)) == 0) {
-                    $element["deletable"] = "disabled";
+                if ($element['is_deletable'] == 0 || (1 & intval($permissions)) == 0) {
+                    $element['deletable'] = "disabled";
                 }
             }
             unset($element);
-            $this->view->data["module_id"] = $module->getModuleId();
-            $this->view->data["module_name"] = _($module->getModuleName());
-            $this->view->data["elements"] = $elements;
+            $this->view->data['module_id'] = $module->getModuleId();
+            $this->view->data['module_name'] = _($module->getModuleName());
+            $this->view->data['elements'] = $elements;
             $role_elements .= $this->view->render("settings/role_elements", true);
         }
-        $this->view->data["role_elements"] = $role_elements;
+        $this->view->data['role_elements'] = $role_elements;
 
-        $this->view->data["content"] = $this->view->render("settings/role_form", true);
+        $this->view->data['content'] = $this->view->render("settings/role_form", true);
         $this->view->render('main');
     }
 
@@ -80,9 +80,9 @@ trait Roles
     public function EditRole($role_id)
     {
         $this->check_permissions("update", "roles");
-        $this->view->data["title"] = _("Edit role");
+        $this->view->data['title'] = _("Edit role");
         $this->view->standard_form();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
         $this->view->restrict[] = "creation";
 
         $role_elements = "";
@@ -90,30 +90,30 @@ trait Roles
         foreach ($modules as $module) {
             $elements = appElementsModel::where("module_id", $module->getModuleId())->getAllArray();
             foreach ($elements as &$element) {
-                $element["element_name"] = _($element["element_name"]);
-                $permissions = Session::get("permissions/" . $element["element_key"]);
+                $element['element_name'] = _($element['element_name']);
+                $permissions = Session::get("permissions/" . $element['element_key']);
                 if ((8 & intval($permissions)) == 0) {
-                    $element["readable"] = "disabled";
+                    $element['readable'] = "disabled";
                 }
-                if ($element["is_creatable"] == 0 || (4 & intval($permissions)) == 0) {
-                    $element["creatable"] = "disabled";
+                if ($element['is_creatable'] == 0 || (4 & intval($permissions)) == 0) {
+                    $element['creatable'] = "disabled";
                 }
-                if ($element["is_updatable"] == 0 || (2 & intval($permissions)) == 0) {
-                    $element["updatable"] = "disabled";
+                if ($element['is_updatable'] == 0 || (2 & intval($permissions)) == 0) {
+                    $element['updatable'] = "disabled";
                 }
-                if ($element["is_deletable"] == 0 || (1 & intval($permissions)) == 0) {
-                    $element["deletable"] = "disabled";
+                if ($element['is_deletable'] == 0 || (1 & intval($permissions)) == 0) {
+                    $element['deletable'] = "disabled";
                 }
             }
             unset($element);
-            $this->view->data["module_id"] = $module->getModuleId();
-            $this->view->data["module_name"] = _($module->getModuleName());
-            $this->view->data["elements"] = $elements;
+            $this->view->data['module_id'] = $module->getModuleId();
+            $this->view->data['module_name'] = _($module->getModuleName());
+            $this->view->data['elements'] = $elements;
             $role_elements .= $this->view->render("settings/role_elements", true);
         }
-        $this->view->data["role_elements"] = $role_elements;
+        $this->view->data['role_elements'] = $role_elements;
 
-        $this->view->data["content"] = $this->view->render("settings/role_form", true);
+        $this->view->data['content'] = $this->view->render("settings/role_form", true);
         $this->view->render('main');
     }
 
@@ -129,21 +129,21 @@ trait Roles
     public function EditRoleMenu($role_id)
     {
         $this->check_permissions("update", "roles");
-        $this->view->data["title"] = _("Menu");
+        $this->view->data['title'] = _("Menu");
         $this->view->standard_form();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
         $modules = availableModulesModel::where("role_id", Session::get("user/role_id"))->orderBy("module_order")->getAllArray();
-        $this->view->data["modules"] = "";
+        $this->view->data['modules'] = "";
         foreach ($modules as $module) {
             foreach ($module as $key => $item) {
                 $this->view->data[$key] = $item;
             }
-            $this->view->data["methods"] = availableMethodsModel::where("role_id", Session::get("user/role_id"))
-                ->where("module_id", $module["module_id"])
+            $this->view->data['methods'] = availableMethodsModel::where("role_id", Session::get("user/role_id"))
+                ->where("module_id", $module['module_id'])
                 ->orderBy("method_order")->getAllArray();
-            $this->view->data["modules"] .= $this->view->render("modules", true);
+            $this->view->data['modules'] .= $this->view->render("modules", true);
         }
-        $this->view->data["content"] = $this->view->render("settings/role_menu_form", true);
+        $this->view->data['content'] = $this->view->render("settings/role_menu_form", true);
         $this->view->render('main');
     }
 
@@ -158,11 +158,11 @@ trait Roles
     public function RoleDetails($role_id)
     {
         $this->check_permissions("read", "roles");
-        $this->view->data["title"] = _("Role details");
+        $this->view->data['title'] = _("Role details");
         $this->view->standard_details();
-        $this->view->data["nav"] = $this->view->render("main/nav", true);
-        $this->view->data["content_id"] = "role_details";
-        $this->view->data["content"] = $this->view->render("content_loader", true);
+        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['content_id'] = "role_details";
+        $this->view->data['content'] = $this->view->render("content_loader", true);
         $this->view->render('main');
     }
 
@@ -179,22 +179,22 @@ trait Roles
         $this->check_permissions("read", "roles");
         $roles = rolesModel::getAllArray();
         foreach ($roles as &$role) {
-            $role["users"] = usersModel::where("role_id", $role["role_id"])
+            $role['users'] = usersModel::where("role_id", $role['role_id'])
                 ->count();
         }
         unset($role);
         $data = [
-            "content" => $roles,
-            "foot" => [
-                "totalRecords" => count($roles)
+            'content' => $roles,
+            'foot' => [
+                'totalRecords' => count($roles)
             ]
         ];
         if ($response == "Excel") {
             excel::create_from_table([
-                "title" => _("Roles"),
-                "headers" => [_("Role name"), _("Users")],
-                "fields" => ["role_name", "users"],
-                "content" => $roles
+                'title' => _("Roles"),
+                'headers' => [_("Role name"), _("Users")],
+                'fields' => ["role_name", "users"],
+                'content' => $roles
             ], "Roles_" . Date("YmdHis") . ".xlsx");
         } else {
             ApiResponse::success(data: $data);
@@ -218,14 +218,14 @@ trait Roles
     {
         $this->check_permissions("read", "roles", $mode);
         if (empty($role_id)) {
-            $role_id = $_POST["id"];
+            $role_id = $_POST['id'];
         }
         $role = rolesModel::find($role_id)->toArray();
         $this->view->data = array_merge($this->view->data, $role);
 
-        $this->view->data["users"] = implode(", ", array_column(usersModel::where("role_id", $role_id)->getAllArray(), "user_name"));
+        $this->view->data['users'] = implode(", ", array_column(usersModel::where("role_id", $role_id)->getAllArray(), "user_name"));
 
-        if ($role["role_id"] == Session::get("user/role_id")) {
+        if ($role['role_id'] == Session::get("user/role_id")) {
             $this->view->restrict[] = "self";
         }
 
@@ -234,32 +234,32 @@ trait Roles
             ->getAll();
         $modules = "";
         foreach ($appModules as $module) {
-            $this->view->data["module_name"] = _($module->getModuleName());
+            $this->view->data['module_name'] = _($module->getModuleName());
             $permissions = appElementsModel::join("role_elements", "element_id")->where("module_id", $module->getModuleId())->where("role_id", $role_id)->getAll();
             foreach ($permissions as &$permission) {
-                $permission["element_name"] = _($permission["element_name"]);
-                $permission["read"] = ($permission["permissions"] & 8) == 0 ? "not_permitted" : "checked";
-                $permission["create"] = ($permission["permissions"] & 4) == 0 ? "not_permitted" : "checked";
-                $permission["update"] = ($permission["permissions"] & 2) == 0 ? "not_permitted" : "checked";
-                $permission["delete"] = ($permission["permissions"] & 1) == 0 ? "not_permitted" : "checked";
+                $permission['element_name'] = _($permission['element_name']);
+                $permission['read'] = ($permission['permissions'] & 8) == 0 ? "not_permitted" : "checked";
+                $permission['create'] = ($permission['permissions'] & 4) == 0 ? "not_permitted" : "checked";
+                $permission['update'] = ($permission['permissions'] & 2) == 0 ? "not_permitted" : "checked";
+                $permission['delete'] = ($permission['permissions'] & 1) == 0 ? "not_permitted" : "checked";
             }
             unset($permission);
-            $this->view->data["permissions"] = $permissions;
+            $this->view->data['permissions'] = $permissions;
             $modules .= $this->view->render("settings/role_details_modules", true);
         }
-        $this->view->data["modules"] = $modules;
+        $this->view->data['modules'] = $modules;
 
         $this->userActions($role);
-        $this->view->data["print_title"] = _("Role details");
-        $this->view->data["print_header"] = $this->view->render("main/" . Session::get("options/page_header"), true);
+        $this->view->data['print_title'] = _("Role details");
+        $this->view->data['print_header'] = $this->view->render("main/" . Session::get("options/page_header"), true);
         if ($mode == "standalone") {
-            $this->view->data["title"] = _("Role details");
+            $this->view->data['title'] = _("Role details");
             $this->view->standard_details();
             $this->view->add("styles", "css", array(
                 'styles/standalone.css'
             ));
             $this->view->restrict[] = "embedded";
-            $this->view->data["content"] = $this->view->render('settings/role_details', true);
+            $this->view->data['content'] = $this->view->render('settings/role_details', true);
             $this->view->render('clean_main');
         } else {
             $this->view->render("settings/role_details");
@@ -268,11 +268,11 @@ trait Roles
 
     public function SaveRole()
     {
-        $isNewRecord = empty($_POST["role_id"]);
+        $isNewRecord = empty($_POST['role_id']);
         $this->check_permissions($isNewRecord ? "create" : "update", "roles");
 
         # Validando que el nombre del rol no esté vacío
-        if (empty($_POST["role_name"])) {
+        if (empty($_POST['role_name'])) {
             ApiResponse::error(
                 code: "REQUIRED_FIELD",
                 title: _("Error"),
@@ -281,10 +281,10 @@ trait Roles
         }
 
         # Validando roles existentes con el mismo nombre
-        $_POST["role_name"] = trim($_POST["role_name"]);
-        $existingRoleModel = rolesModel::where("role_name", $_POST["role_name"]);
-        if (!empty($_POST["role_id"])) {
-            $existingRoleModel->where("role_id", "!=", $_POST["role_id"]);
+        $_POST['role_name'] = trim($_POST['role_name']);
+        $existingRoleModel = rolesModel::where("role_name", $_POST['role_name']);
+        if (!empty($_POST['role_id'])) {
+            $existingRoleModel->where("role_id", "!=", $_POST['role_id']);
         }
         $existingRole = $existingRoleModel->get();
         if ($existingRole->exists()) {
@@ -295,21 +295,21 @@ trait Roles
             );
         }
 
-        $role = rolesModel::find($_POST["role_id"]);
+        $role = rolesModel::find($_POST['role_id']);
         $role->set([
-            "role_name" => $_POST["role_name"]
+            'role_name' => $_POST['role_name']
         ])->save();
         $elements = array();
-        foreach ($_POST["read"] as $element) {
+        foreach ($_POST['read'] as $element) {
             $elements[$element] = 8;
         }
-        foreach ($_POST["create"] as $element) {
+        foreach ($_POST['create'] as $element) {
             $elements[$element] = intval($elements[$element]) + 4;
         }
-        foreach ($_POST["update"] as $element) {
+        foreach ($_POST['update'] as $element) {
             $elements[$element] = intval($elements[$element]) + 2;
         }
-        foreach ($_POST["delete"] as $element) {
+        foreach ($_POST['delete'] as $element) {
             $elements[$element] = intval($elements[$element]) + 1;
         }
         foreach ($elements as $element_id => $permissions) {
@@ -318,15 +318,15 @@ trait Roles
                 ->where("status", ">=", 0)
                 ->get();
             $role_element->set([
-                "role_id" => $role->getRoleId(),
-                "element_id" => $element_id,
-                "permissions" => $permissions,
-                "status" => 1
+                'role_id' => $role->getRoleId(),
+                'element_id' => $element_id,
+                'permissions' => $permissions,
+                'status' => 1
             ])->save();
         }
         roleElementsModel::where("role_id", $role->getRoleId())
             ->whereNotIn(array_keys($elements), "element_id")
-            ->update(["status" => 0]);
+            ->update(['status' => 0]);
 
         #Finish and response
         $this->setUserLog($isNewRecord ? "create" : "update", "roles", $role->getRoleId());
@@ -336,7 +336,7 @@ trait Roles
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: [
-                "redirect" => $this->module . "/EditRoleMenu/" . $role->getRoleId() . "/"
+                'redirect' => $this->module . "/EditRoleMenu/" . $role->getRoleId() . "/"
             ]
         );
     }
@@ -351,36 +351,36 @@ trait Roles
     public function SaveRoleMenu()
     {
         $request = http::getRequestData();
-        $this->check_permissions(empty($request["role_id"]) ? "create" : "update", "roles");
+        $this->check_permissions(empty($request['role_id']) ? "create" : "update", "roles");
 
-        if ($request["role_id"] != Session::get("user/role_id")) {
+        if ($request['role_id'] != Session::get("user/role_id")) {
             # Acceso a los módulos
-            roleModulesModel::where("role_id", $request["role_id"])
-                ->whereNotIn($request["modules"], "module_id")
-                ->update(["status" => 0]);
-            foreach ($request["modules"] as $module_id) {
-                roleModulesModel::where("role_id", $request["role_id"])
+            roleModulesModel::where("role_id", $request['role_id'])
+                ->whereNotIn($request['modules'], "module_id")
+                ->update(['status' => 0]);
+            foreach ($request['modules'] as $module_id) {
+                roleModulesModel::where("role_id", $request['role_id'])
                     ->where("module_id", $module_id)
                     ->where("status", ">=", 0)
                     ->get()->set([
-                            "module_id" => $module_id,
-                            "role_id" => $request["role_id"],
-                            "status" => 1
+                            'module_id' => $module_id,
+                            'role_id' => $request['role_id'],
+                            'status' => 1
                         ])->save();
             }
 
             # Acceso a los métodos
-            roleMethodsModel::where("role_id", $request["role_id"])
-                ->whereNotIn($request["methods"], "method_id")
-                ->update(["status" => 0]);
-            foreach ($request["methods"] as $method_id) {
-                roleMethodsModel::where("role_id", $request["role_id"])
+            roleMethodsModel::where("role_id", $request['role_id'])
+                ->whereNotIn($request['methods'], "method_id")
+                ->update(['status' => 0]);
+            foreach ($request['methods'] as $method_id) {
+                roleMethodsModel::where("role_id", $request['role_id'])
                     ->where("method_id", $method_id)
                     ->where("status", ">=", 0)
                     ->get()->set(array(
-                            "method_id" => $method_id,
-                            "role_id" => $request["role_id"],
-                            "status" => 1
+                            'method_id' => $method_id,
+                            'role_id' => $request['role_id'],
+                            'status' => 1
                         ))->save();
             }
         }
@@ -388,7 +388,7 @@ trait Roles
             code: "UPDATED",
             title: _("Success"),
             message: _("Changes have been saved"),
-            actions: ["reload" => true]
+            actions: ['reload' => true]
         );
     }
 
@@ -403,14 +403,14 @@ trait Roles
     {
         $this->check_permissions("delete", "roles");
         $request = http::getRequestData();
-        if (empty($request["id"])) {
+        if (empty($request['id'])) {
             ApiResponse::error(
                 code: "REQUIRED_FIELD",
                 title: _("Error"),
                 message: _("Bad request")
             );
         }
-        $role = rolesModel::find($request["id"]);
+        $role = rolesModel::find($request['id']);
 
         # Validar que el rol no contiene usuarios activos
         $users = usersModel::where("role_id", $role->getRoleId())

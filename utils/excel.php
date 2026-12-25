@@ -7,18 +7,18 @@ class excel
 {
     public static function create_from_table(array $data, $fileName = 'data.xlsx')
     {
-        $headers = $data["headers"] ?? [];
-        $fields = $data["fields"] ?? [];
-        $footers = $data["foot"] ?? [];
-        $content = $data["content"];
+        $headers = $data['headers'] ?? [];
+        $fields = $data['fields'] ?? [];
+        $footers = $data['foot'] ?? [];
+        $content = $data['content'];
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
         $currentRow = 1;
 
-        if (!empty($data["title"])) {
-            $sheet->setCellValue([1, 1], $data["title"]);
+        if (!empty($data['title'])) {
+            $sheet->setCellValue([1, 1], $data['title']);
             $sheet->getStyle("A1")
                 ->getFont()
                 ->setSize(16);

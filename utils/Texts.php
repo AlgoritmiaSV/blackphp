@@ -27,19 +27,19 @@ class Texts
 
     public static function spellDocument($number)
     {
-        $str = "";
+        $str = '';
         $prev_number = false;
         $names = array(
-            "0" => "cero",
-            "1" => "uno",
-            "2" => "dos",
-            "3" => "tres",
-            "4" => "cuatro",
-            "5" => "cinco",
-            "6" => "seis",
-            "7" => "siete",
-            "8" => "ocho",
-            "9" => "nueve",
+            '0' => "cero",
+            '1' => "uno",
+            '2' => "dos",
+            '3' => "tres",
+            '4' => "cuatro",
+            '5' => "cinco",
+            '6' => "seis",
+            '7' => "siete",
+            '8' => "ocho",
+            '9' => "nueve",
             "-" => "-",
         );
         $digits = str_split($number);
@@ -102,17 +102,17 @@ class Texts
             return $number;
         }
         $formats = array(
-            "dui" => array(
-                "size" => 9,
-                "format" => "8-1"
+            'dui' => array(
+                'size' => 9,
+                'format' => "8-1"
             ),
-            "nit" => array(
-                "size" => 14,
-                "format" => "4-6-3-1"
+            'nit' => array(
+                'size' => 14,
+                'format' => "4-6-3-1"
             ),
-            "nrc" => array(
-                "size" => 7,
-                "format" => "6-1"
+            'nrc' => array(
+                'size' => 7,
+                'format' => "6-1"
             )
         );
         if (empty($format)) {
@@ -136,7 +136,7 @@ class Texts
         }
         $digits = str_split($formats[$format]['format']);
         $offset = 0;
-        $str = "";
+        $str = '';
         foreach ($digits as $digit) {
             if (is_numeric($digit)) {
                 $str .= substr($number, $offset, $digit);

@@ -6,11 +6,12 @@ trait RoleAndUser
         $this->InstallerRequired();
         $this->view->data['title'] = _("Role and user");
         $this->view->standard_form();
-        $this->view->restrict[] = Session::get("user/user_id") == null ? "inside_installation" : "outside_installation";
-        $role_elements = "";
+        $this->view->restrict[] = Session::get('user/user_id') == null ? "inside_installation" : "outside_installation";
+        $role_elements = '';
         $modules = appModulesModel::getAll();
         foreach ($modules as $module) {
-            $elements = appElementsModel::where("module_id", $module->getModuleId())->getAllArray();
+            $elements = appElementsModel::where('module_id', $module->getModuleId())
+                ->getAllArray();
             foreach ($elements as &$element) {
                 $element['element_name'] = _($element['element_name']);
                 if ($element['is_creatable'] == 0) {
@@ -27,10 +28,10 @@ trait RoleAndUser
             $this->view->data['module_id'] = $module->getModuleId();
             $this->view->data['module_name'] = _($module->getModuleName());
             $this->view->data['elements'] = $elements;
-            $role_elements .= $this->view->render("installation/role_elements", true);
+            $role_elements .= $this->view->render('installation/role_elements', true);
         }
         $this->view->data['role_elements'] = $role_elements;
-        $this->view->data['content'] = $this->view->render("installation/role_and_user", true);
+        $this->view->data['content'] = $this->view->render('installation/role_and_user', true);
         $this->view->render('main');
     }
 
@@ -70,9 +71,9 @@ trait RoleAndUser
             $elements[$element] = intval($elements[$element]) + 1;
         }
         foreach ($elements as $element_id => $permissions) {
-            $role_element = roleElementsModel::where("role_id", $role->getRoleId())
-                ->where("element_id", $element_id)
-                ->where("status", ">=", 0)
+            $role_element = roleElementsModel::where('role_id', $role->getRoleId())
+                ->where('element_id', $element_id)
+                ->where('status', ">=", 0)
                 ->get();
             $role_element->set([
                 'role_id' => $role->getRoleId(),
@@ -81,7 +82,9 @@ trait RoleAndUser
                 'status' => 1
             ])->save();
         }
-        roleElementsModel::where("role_id", $role->getRoleId())->whereNotIn(array_keys($elements), "element_id")->update(['status' => 0]);
+        roleElementsModel::where('role_id', $role->getRoleId())
+            ->whereNotIn(array_keys($elements), "element_id")
+            ->update(['status' => 0]);
         # $data['elements'] = $elements;
 
         #Save default user
@@ -93,7 +96,7 @@ trait RoleAndUser
             'nickname' => $_POST['nickname'],
             'password' => empty($_POST['password']) ? $user->getPassword() : "HASH",
             'password_hash' => empty($_POST['password']) ? $user->getPasswordHash() : password_hash($_POST['password'], PASSWORD_BCRYPT),
-            'password_changed' => Date("Y-m-d H:i:s"),
+            'password_changed' => Date('Y-m-d H:i:s'),
             'role_id' => $role->getRoleId(),
             'theme_id' => 1
         ))->save();
@@ -113,7 +116,7 @@ trait RoleAndUser
             $reload = true;
         }
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Installation completed successfully"),
             actions: [

@@ -17,7 +17,7 @@
  * @author Edwin Fajardo <contacto@edwinfajardo.com>
  * @version 1.0.0 Primera edición
  */
-$server_name = explode(".", $_SERVER["SERVER_NAME"]);
+$server_name = explode(".", $_SERVER['SERVER_NAME']);
 if (file_exists("entities/" . $server_name[0] . "/config.php")) {
     include "entities/" . $server_name[0] . "/config.php";
 } elseif (file_exists('config.php')) {

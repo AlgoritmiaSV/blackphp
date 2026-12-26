@@ -39,18 +39,18 @@ class CaseConverter
         // Normalize to words array
         $words = [];
         switch ($fromCase) {
-            case "snake":
+            case 'snake':
                 $words = explode('_', strtolower($string));
                 break;
-            case "kebab":
+            case 'kebab':
                 $words = explode('-', strtolower($string));
                 break;
-            case "camel":
-            case "pascal":
+            case 'camel':
+            case 'pascal':
                 $words = preg_split('/(?=[A-Z])/', $string);
                 $words = array_map('strtolower', $words);
                 break;
-            case "constant":
+            case 'constant':
                 $words = explode('_', strtolower($string));
                 break;
             default:
@@ -59,15 +59,15 @@ class CaseConverter
 
         // Convert to target case
         switch ($toCase) {
-            case "snake":
+            case 'snake':
                 return implode('_', $words);
-            case "kebab":
+            case 'kebab':
                 return implode('-', $words);
-            case "camel":
+            case 'camel':
                 return lcfirst(implode('', array_map('ucfirst', $words)));
-            case "pascal":
+            case 'pascal':
                 return implode('', array_map('ucfirst', $words));
-            case "constant":
+            case 'constant':
                 return strtoupper(implode('_', $words));
             default:
                 return $string;

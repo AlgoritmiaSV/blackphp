@@ -18,15 +18,15 @@ class Resources extends Controller
     {
         $this->view->data['title'] = _("Not authorized");
         $this->view->standard_error();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $this->view->data['content'] = $this->view->render("main/forbidden", true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $this->view->data['content'] = $this->view->render('main/forbidden', true);
         $this->view->render('main');
     }
 
     public function KeepAlive()
     {
         ApiResponse::success(data: [
-            'alive' => Session::get("user/user_id") != null
+            'alive' => Session::get('user/user_id') != null
         ]);
     }
 
@@ -44,7 +44,7 @@ class Resources extends Controller
     public function manifest()
     {
         $manifest = json_decode(file_get_contents("public/manifest.json"), true);
-        $entity = Session::get("entity");
+        $entity = Session::get('entity');
         if (!empty($entity['app_name'])) {
             $manifest['name'] = $entity['app_name'];
             $manifest['short_name'] = $entity['app_name'];

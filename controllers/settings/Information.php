@@ -11,11 +11,11 @@ trait Information
     public function About()
     {
         $this->session_required("html", $this->module);
-        $this->view->data['title'] = sprintf(_("About %s"), Session::get("system/app_name"));
+        $this->view->data['title'] = sprintf(_("About %s"), Session::get('system/app_name'));
         $this->view->standard_details();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $this->view->data['content_id'] = "info_details";
-        $this->view->data['content'] = $this->view->render("content_loader", true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $this->view->data['content_id'] = 'info_details';
+        $this->view->data['content'] = $this->view->render('content_loader', true);
         $this->view->render('main');
     }
 
@@ -27,7 +27,7 @@ trait Information
      * 
      * @return void
      */
-    public function info_details_loader($mode = "embedded")
+    public function info_details_loader($mode = 'embedded')
     {
         $info = array();
         if (file_exists("app_info.json")) {
@@ -59,20 +59,20 @@ trait Information
         if (!empty($info['app_website'])) {
             $this->view->data['website_label'] = str_replace("https://", "", $info['app_website']);
         } else {
-            $this->view->restrict[] = "app_website";
+            $this->view->restrict[] = 'app_website';
         }
 
         # Manual de usuario
         $this->view->data['manual_label'] = str_replace("https://", "", $info['user_manual']);
 
         # Selección de la vista
-        if ($mode == "standalone") {
-            $this->view->data['title'] = sprintf(_("About %s"), Session::get("system/app_name"));
+        if ($mode == 'standalone') {
+            $this->view->data['title'] = sprintf(_("About %s"), Session::get('system/app_name'));
             $this->view->standard_details();
-            $this->view->add("styles", "css", array(
+            $this->view->add('styles', 'css', array(
                 'styles/standalone.css'
             ));
-            $this->view->restrict[] = "embedded";
+            $this->view->restrict[] = 'embedded';
             $this->view->data['content'] = $this->view->render('settings/info_details', true);
             $this->view->render('clean_main');
         } else {

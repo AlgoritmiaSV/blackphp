@@ -10,14 +10,14 @@ trait ActivityLog
      */
     public function ActivityLog()
     {
-        $this->check_permissions("read", "logs");
+        $this->check_permissions('read', 'logs');
         $args = func_get_args();
         $options = array();
         for ($i = 1; $i < func_num_args(); $i = $i + 2) {
             $options[$args[$i - 1]] = $args[$i];
         }
         if (empty($options['from']) || empty($options['to'])) {
-            $date = Date("Y-m-d");
+            $date = Date('Y-m-d');
             header("Location: /" . $this->module . "/" . __FUNCTION__ . "/from/$date/to/$date/");
             return;
         }
@@ -26,11 +26,11 @@ trait ActivityLog
             'title' => _("Activity log"),
             'print_title' => _("Activity log")
         ]);
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $this->view->data['print_header'] = $this->view->render("main/" . Session::get("options/page_header"), true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $this->view->data['print_header'] = $this->view->render('main/' . Session::get('options/page_header'), true);
         $this->view->data['from'] = Dates::dmy($options['from']);
         $this->view->data['to'] = Dates::dmy($options['to']);
-        $this->view->data['content'] = $this->view->render("tools/activity_log", true);
+        $this->view->data['content'] = $this->view->render('tools/activity_log', true);
         $this->view->render('main');
     }
 
@@ -43,23 +43,23 @@ trait ActivityLog
      * 
      * @return void
      */
-    public function log_table_loader($response = "JSON")
+    public function log_table_loader($response = 'JSON')
     {
-        $this->check_permissions("read", "logs");
+        $this->check_permissions('read', 'logs');
         $options = $_POST['options'];
-        $from = $options['from'] ?? Date("Y-m-d");
+        $from = $options['from'] ?? Date('Y-m-d');
         $from .= " 00:00:00";
-        $to = $options['to'] ?? Date("Y-m-d");
+        $to = $options['to'] ?? Date('Y-m-d');
         $to .= " 23:59:59";
         $logsModel = userLogsModel::select(
             userLogsModel::fields("*"),
             usersModel::fields("user_name"),
             appElementsModel::fields("singular_name", "element_gender", "unique_element")
         )
-            ->join("users", "user_id")
-            ->join("app_elements", "element_id")
-            ->where("date_time", ">=", $from)
-            ->where("date_time", "<=", $to)
+            ->join('users', 'user_id')
+            ->join('app_elements', 'element_id')
+            ->where('date_time', ">=", $from)
+            ->where('date_time', "<=", $to)
             ->orderBy("date_time", "DESC");
         if (!empty($options['user'])) {
             $logsModel->where("users.user_id", $options['user']);
@@ -74,7 +74,7 @@ trait ActivityLog
             4 => _("created")
         ];
         foreach ($items as &$item) {
-            $article = "";
+            $article = '';
             if ($item['unique_element'] == 0) {
                 $first_character = substr($item['singular_name'], 0, 1);
                 if (in_array($first_character, ["a", "e", "i", "o", "u"])) {
@@ -103,12 +103,12 @@ trait ActivityLog
                 'totalRecords' => count($items)
             ]
         ];
-        if ($response == "Excel") {
+        if ($response == 'Excel') {
             excel::create_from_table([
                 'title' => _("Activity log"),
                 'headers' => [_("Date and time"), _("Activity description")],
                 'fields' => ["date_time", "description"]
-            ], "Activity_log_" . Date("YmdHis") . ".xlsx");
+            ], "Activity_log_" . Date('YmdHis') . '.xlsx');
         } else {
             ApiResponse::success(data: $data);
         }
@@ -116,7 +116,7 @@ trait ActivityLog
 
     public function element_filter_loader()
     {
-        $this->check_permissions("read", "logs");
+        $this->check_permissions('read', 'logs');
         $elements = appElementsModel::where("(is_deletable + is_creatable + is_deletable >= 1)")
             ->list("element_key", "element_name");
         foreach ($elements as &$element) {
@@ -134,10 +134,10 @@ trait ActivityLog
 
     public function user_filter_loader()
     {
-        $this->check_permissions("read", "logs");
+        $this->check_permissions('read', 'logs');
         ApiResponse::success(data: array_merge(
             [['id' => 0, 'text' => _("All users")]],
-            usersModel::orderBy("text")
+            usersModel::orderBy('text')
                 ->list("user_id", "user_name")
         ));
     }

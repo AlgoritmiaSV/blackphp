@@ -10,30 +10,30 @@ trait Preferences
      */
     public function Preferences()
     {
-        $this->check_permissions("read", "preferences");
+        $this->check_permissions('read', 'preferences');
         $this->view->data['title'] = _("Preferences");
         $this->view->standard_form();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
         $this->view->data['config_modules'] = array();
 
         $categories = appOptionCategoriesModel::getAll();
 
         foreach ($categories as $category) {
-            $switches = entityOptionsModel::join("app_options", "option_id")
-                ->where("category_id", $category->getCategoryId())
-                ->where("option_type", 1)
+            $switches = entityOptionsModel::join('app_options', 'option_id')
+                ->where('category_id', $category->getCategoryId())
+                ->where('option_type', 1)
                 ->getAllArray();
-            $fields = entityOptionsModel::join("app_options", "option_id")
-                ->where("category_id", $category->getCategoryId())
-                ->where("option_type", 2)
+            $fields = entityOptionsModel::join('app_options', 'option_id')
+                ->where('category_id', $category->getCategoryId())
+                ->where('option_type', 2)
                 ->getAllArray();
-            $selectors = entityOptionsModel::join("app_options", "option_id")
-                ->where("category_id", $category->getCategoryId())
-                ->where("option_type", 3)
+            $selectors = entityOptionsModel::join('app_options', 'option_id')
+                ->where('category_id', $category->getCategoryId())
+                ->where('option_type', 3)
                 ->getAllArray();
-            $numbers = entityOptionsModel::join("app_options", "option_id")
-                ->where("category_id", $category->getCategoryId())
-                ->where("option_type", 4)
+            $numbers = entityOptionsModel::join('app_options', 'option_id')
+                ->where('category_id', $category->getCategoryId())
+                ->where('option_type', 4)
                 ->getAllArray();
             foreach ($switches as &$item) {
                 $item['option_description'] = _($item['option_description']);
@@ -55,11 +55,11 @@ trait Preferences
                 $this->view->data['numbers'] = $numbers;
                 $this->view->data['config_modules'][] = [
                     'module_name' => $category->getCategoryName(),
-                    'preferences' => $this->view->render("settings/preference_item", true)
+                    'preferences' => $this->view->render('settings/preference_item', true)
                 ];
             }
         }
-        $this->view->data['content'] = $this->view->render("settings/preferences", true);
+        $this->view->data['content'] = $this->view->render('settings/preferences', true);
         $this->view->render('main');
     }
 
@@ -72,38 +72,38 @@ trait Preferences
      */
     public function SavePreferences()
     {
-        $this->check_permissions("update", "preferences");
+        $this->check_permissions('update', 'preferences');
         $app_options = appOptionsModel::select("option_id")
-            ->where("option_type", 1)
+            ->where('option_type', 1)
             ->getAll();
         entityOptionsModel::whereIn(array_column($app_options, "option_id"), "option_id")
             ->update(array('option_value' => 0));
         foreach ($_POST as $key => $value) {
-            $option = appOptionsModel::where("option_key", $key)
+            $option = appOptionsModel::where('option_key', $key)
                 ->get();
             $entity_option = $option->entityOptions()
                 ->get();
             if ($entity_option->getOptionValue() != $value) {
                 $entity_option->set([
                     'option_value' => $value,
-                    'edition_user' => Session::get("user/user_id"),
-                    'edition_time' => Date("Y-m-d H:i:s")
+                    'edition_user' => Session::get('user/user_id'),
+                    'edition_time' => Date('Y-m-d H:i:s')
                 ])->save();
             }
         }
         $this->setUserLog("update", "preferences");
 
         $option_list = entityOptionsModel::select("option_key", "option_value")
-            ->join("app_options", "option_id")
+            ->join('app_options', 'option_id')
             ->getAll();
         $options = array();
         foreach ($option_list as $item) {
             $options[$item['option_key']] = $item['option_value'];
         }
-        Session::set("options", $options);
+        Session::set('options', $options);
 
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: [

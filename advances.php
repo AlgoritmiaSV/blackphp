@@ -29,8 +29,8 @@ function add_folders($dir, &$array)
 }
 $folders = array(".");
 add_folders(".", $folders);
-$self = "./" . pathinfo($_SERVER["PHP_SELF"], PATHINFO_BASENAME);
-$app_name = empty($_SERVER["HTTP_HOST"]) ? dirname(__FILE__) : $_SERVER["HTTP_HOST"];
+$self = "./" . pathinfo($_SERVER['PHP_SELF'], PATHINFO_BASENAME);
+$app_name = empty($_SERVER['HTTP_HOST']) ? dirname(__FILE__) : $_SERVER['HTTP_HOST'];
 $html_begin = '<!Doctype html>
 <html>
     <head>
@@ -64,7 +64,7 @@ $html_begin = '<!Doctype html>
         </header>
         <article>
             <pre>';
-$text = "";
+$text = '';
 $text .= "\r\n            DETAILS OF SITE\r\n";
 $text .= "    Generated " . Date("Y-m-d H:i:s", time() + $time_diff) . "\r\n";
 $text .= "           By: Edwin Fajardo.\r\n";
@@ -158,7 +158,7 @@ $html_end = '			</pre>
 </html>';
 if (php_sapi_name() === 'cli') {
     echo $text;
-} elseif (!isset($_GET["mode"]) || $_GET["mode"] != "text") {
+} elseif (!isset($_GET['mode']) || $_GET['mode'] != "text") {
     echo $html_begin;
     echo $text;
     echo $html_end;

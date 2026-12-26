@@ -34,7 +34,7 @@ class Installation extends Controller
         parent::__construct();
         $this->module = get_class($this);
         $this->view->data['module'] = $this->module;
-        $this->view->data['nav'] = empty(Session::get("entity/entity_id")) ? "" : $this->view->render("installation/nav", true);
+        $this->view->data['nav'] = empty(Session::get('entity/entity_id')) ? "" : $this->view->render('installation/nav', true);
     }
 
     ################################ VISTAS
@@ -65,9 +65,9 @@ class Installation extends Controller
     {
         $this->view->data['title'] = _("Start");
         $this->view->standard_error();
-        $this->view->data['nav'] = "";
-        $this->view->data['welcome'] = sprintf(_("Welcome to %s!"), Session::get("system/app_name"));
-        $this->view->data['content'] = $this->view->render("installation/install_missing_conf", true);
+        $this->view->data['nav'] = '';
+        $this->view->data['welcome'] = sprintf(_("Welcome to %s!"), Session::get('system/app_name'));
+        $this->view->data['content'] = $this->view->render('installation/install_missing_conf', true);
         $this->view->render('main');
     }
 
@@ -84,7 +84,7 @@ class Installation extends Controller
         $this->view->data['title'] = _("App info");
         $this->view->standard_error();
         $this->view->data['text'] = file_get_contents("app_info.json");
-        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['content'] = $this->view->render('installation/text_viewer', true);
         $this->view->render('main');
     }
 
@@ -101,7 +101,7 @@ class Installation extends Controller
         $this->view->data['title'] = _("Session data");
         $this->view->standard_error();
         $this->view->data['text'] = json_encode($_SESSION, JSON_PRETTY_PRINT);
-        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['content'] = $this->view->render('installation/text_viewer', true);
         $this->view->render('main');
     }
 
@@ -117,8 +117,8 @@ class Installation extends Controller
         $this->InstallerRequired();
         $this->view->data['title'] = _("PHP info");
         $this->view->standard_details();
-        $this->view->data['content_id'] = "php_info";
-        $this->view->data['content'] = $this->view->render("content_loader", true);
+        $this->view->data['content_id'] = 'php_info';
+        $this->view->data['content'] = $this->view->render('content_loader', true);
         $this->view->render('main');
     }
 
@@ -143,7 +143,7 @@ class Installation extends Controller
         $folders = array(".");
         $this->add_folders(".", $folders);
         $self = "./" . pathinfo($_SERVER['PHP_SELF'], PATHINFO_BASENAME);
-        $text = "";
+        $text = '';
         $text .= "\r\n            DETAILS OF SITE\r\n";
         $text .= "    Generated " . Date("Y-m-d H:i:s", time() + $time_diff) . "\r\n";
         $text .= "           By: Edwin Fajardo.\r\n";
@@ -232,7 +232,7 @@ class Installation extends Controller
             $text .= $key . (strlen($key) > 7 ? "\t" : "\t\t") . $total . "\r\n";
         }
         $this->view->data['text'] = $text;
-        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['content'] = $this->view->render('installation/text_viewer', true);
         $this->view->render('main');
     }
 
@@ -246,7 +246,7 @@ class Installation extends Controller
             $text = file_get_contents("error_log");
         }
         $this->view->data['text'] = $text;
-        $this->view->data['content'] = $this->view->render("installation/text_viewer", true);
+        $this->view->data['content'] = $this->view->render('installation/text_viewer', true);
         $this->view->render('main');
     }
 
@@ -261,7 +261,7 @@ class Installation extends Controller
     public function load_form_data()
     {
         $data = [];
-        if (Session::get("entity/entity_id") != null) {
+        if (Session::get('entity/entity_id') != null) {
             $entity = installationDataModel::get()
                 ->toArray();
             $data['formData'] = $entity;
@@ -277,7 +277,7 @@ class Installation extends Controller
                 $create = [];
                 $update = [];
                 $delete = [];
-                $elements = roleElementsModel::where("role_id", $admin_role->getRoleId())
+                $elements = roleElementsModel::where('role_id', $admin_role->getRoleId())
                     ->getAll();
                 foreach ($elements as &$element) {
                     if ((intval($element->getPermissions()) & 8) != 0) {
@@ -302,13 +302,13 @@ class Installation extends Controller
                 $data['check']['read'] = appElementsModel::select("element_id AS id")
                     ->getAll();
                 $data['check']['create'] = appElementsModel::select("element_id AS id")
-                    ->where("is_creatable", 1)
+                    ->where('is_creatable', 1)
                     ->getAll();
                 $data['check']['update'] = appElementsModel::select("element_id AS id")
-                    ->where("is_updatable", 1)
+                    ->where('is_updatable', 1)
                     ->getAll();
                 $data['check']['delete'] = appElementsModel::select("element_id AS id")
-                    ->where("is_deletable", 1)
+                    ->where('is_deletable', 1)
                     ->getAll();
             }
         }
@@ -328,16 +328,16 @@ class Installation extends Controller
         $request = http::getRequestData();
         if (empty($request['nickname']) || empty($request['password'])) {
             ApiResponse::error(
-                code: "REQUIRED_FIELD",
+                code: 'REQUIRED_FIELD',
                 title: _("Error"),
                 message: _("Enter your installer user and password")
             );
         }
-        $installer = appInstallersModel::where("installer_nickname", $_POST['nickname'])
+        $installer = appInstallersModel::where('installer_nickname', $_POST['nickname'])
             ->get();
         if (password_verify($_POST['password'], $installer->getInstallerPassword())) {
-            Session::set("authorization_code", true);
-            Session::set("installer_id", $installer->getInstallerId());
+            Session::set('authorization_code', true);
+            Session::set('installer_id', $installer->getInstallerId());
             ApiResponse::success(
                 actions: [
                     'reload' => true
@@ -345,7 +345,7 @@ class Installation extends Controller
             );
         } else {
             ApiResponse::error(
-                code: "AUTH_INVALID_CREDENTIALS",
+                code: 'AUTH_INVALID_CREDENTIALS',
                 title: _("Error"),
                 message: _("Bad user or password")
             );
@@ -378,29 +378,29 @@ class Installation extends Controller
     protected function InstallerRequired($type = 'html')
     {
         # Validar si el sistema permite el registro de nuevas entidades
-        if (Session::get("entity/entity_id") == null && CREATE_ENTITY != "OPEN") {
+        if (Session::get('entity/entity_id') == null && CREATE_ENTITY != "OPEN") {
             $this->view->data['title'] = _("Installation");
             $this->view->standard_error();
-            $this->view->data['nav'] = "";
-            $this->view->data['content'] = $this->view->render("installation/closed", true);
+            $this->view->data['nav'] = '';
+            $this->view->data['content'] = $this->view->render('installation/closed', true);
             $this->view->render('main');
             exit();
         }
 
-        if (Session::get("installer_id") == null) {
+        if (Session::get('installer_id') == null) {
             if ($type == 'json') {
                 ApiResponse::error(
-                    code: "AUTH_REQUIRED",
+                    code: 'AUTH_REQUIRED',
                     title: _("Error"),
                     message: _("You are not logged in")
                 );
             } elseif ($type == 'internal') {
-                $this->view->render("main/error");
+                $this->view->render('main/error');
             } else {
                 $this->view->data['title'] = _("Log in");
                 $this->view->standard_form();
-                $this->view->data['nav'] = "";
-                $this->view->data['content'] = $this->view->render("installation/install_login", true);
+                $this->view->data['nav'] = '';
+                $this->view->data['content'] = $this->view->render('installation/install_login', true);
                 $this->view->render('main');
             }
             exit();

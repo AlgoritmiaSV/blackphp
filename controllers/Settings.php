@@ -46,14 +46,14 @@ class Settings extends Controller
     {
         $this->session_required("html", $this->module);
         $this->view->standard_menu();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $module = appModulesModel::findBy("module_url", $this->module);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $module = appModulesModel::findBy('module_url', $this->module);
         $this->view->data['title'] = _($module->getModuleName());
-        $this->view->data['methods'] = availableMethodsModel::where("role_id", Session::get("user/role_id"))
-            ->where("module_id", $module->getModuleId())
-            ->orderBy("method_order")->getAllArray();
-        $this->view->data['content'] = $this->view->render("generic_menu", true);
-        $this->view->render("main");
+        $this->view->data['methods'] = availableMethodsModel::where('role_id', Session::get('user/role_id'))
+            ->where('module_id', $module->getModuleId())
+            ->orderBy('method_order')->getAllArray();
+        $this->view->data['content'] = $this->view->render('generic_menu', true);
+        $this->view->render('main');
     }
 
     ################################ LISTAS Y FORMULARIOS
@@ -68,21 +68,21 @@ class Settings extends Controller
     {
         $result = [];
         switch ($_POST['method']) {
-            case "Entity":
+            case 'Entity':
                 $result = $this->LoadEntityForm();
                 break;
-            case "Preferences":
+            case 'Preferences':
                 $result = $this->LoadPreferencesForm();
                 break;
-            case "NewRole":
-            case "EditRole":
+            case 'NewRole':
+            case 'EditRole':
                 $result = $this->LoadRoleForm();
                 break;
-            case "EditRoleMenu":
+            case 'EditRoleMenu':
                 $result = $this->LoadRoleMenuForm();
                 break;
-            case "NewUser":
-            case "EditUser":
+            case 'NewUser':
+            case 'EditUser':
                 $result = $this->LoadUserForm();
                 break;
         }
@@ -103,12 +103,12 @@ class Settings extends Controller
         $result = [
             'formData' => []
         ];
-        $options = entityOptionsModel::join("app_options", "option_id")->getAll();
+        $options = entityOptionsModel::join('app_options', 'option_id')->getAll();
         foreach ($options as $option) {
             $result['formData'][$option['option_key']] = $option['option_value'];
         }
 
-        $optionValues = appOptionValuesModel::join("app_options", "option_id")->getAll();
+        $optionValues = appOptionValuesModel::join('app_options', 'option_id')->getAll();
         foreach ($optionValues as $value) {
             if (!isset($result[$value['option_key']])) {
                 $result[$value['option_key']] = [];
@@ -133,7 +133,8 @@ class Settings extends Controller
             $create = [];
             $update = [];
             $delete = [];
-            $elements = roleElementsModel::where("role_id", $role->getRoleId())->getAll();
+            $elements = roleElementsModel::where('role_id', $role->getRoleId())
+                ->getAll();
             foreach ($elements as &$element) {
                 if ((intval($element->getPermissions()) & 8) != 0) {
                     $read[] = ['id' => $element->getElementId()];
@@ -159,7 +160,7 @@ class Settings extends Controller
             $updatable = [];
             $deletable = [];
 
-            foreach (Session::get("permissions") as $key => $value) {
+            foreach (Session::get('permissions') as $key => $value) {
                 if (8 & intval($value)) {
                     $readable[] = $key;
                 }
@@ -179,15 +180,15 @@ class Settings extends Controller
                 ->getAll();
             $result['check']['create'] = appElementsModel::select("element_id AS id")
                 ->whereIn($creatable, "element_key")
-                ->where("is_creatable", 1)
+                ->where('is_creatable', 1)
                 ->getAll();
             $result['check']['update'] = appElementsModel::select("element_id AS id")
                 ->whereIn($updatable, "element_key")
-                ->where("is_updatable", 1)
+                ->where('is_updatable', 1)
                 ->getAll();
             $result['check']['delete'] = appElementsModel::select("element_id AS id")
                 ->whereIn($deletable, "element_key")
-                ->where("is_deletable", 1)
+                ->where('is_deletable', 1)
                 ->getAll();
         }
         return $result;
@@ -202,10 +203,10 @@ class Settings extends Controller
                 'formData' => $role->toArray(),
                 'check' => [
                     'modules' => roleModulesModel::select("module_id AS id")
-                        ->where("role_id", $_POST['id'])
+                        ->where('role_id', $_POST['id'])
                         ->getAll(),
                     'methods' => roleMethodsModel::select("method_id AS id")
-                        ->where("role_id", $_POST['id'])
+                        ->where('role_id', $_POST['id'])
                         ->getAll()
                 ]
             ];
@@ -218,13 +219,13 @@ class Settings extends Controller
         # Cargando roles asignables
         $roles = rolesModel::getAll();
         $asignables = [];
-        $permissions = Session::get("permissions");
+        $permissions = Session::get('permissions');
         $result = [
             'asign' => []
         ];
         foreach ($roles as $role) {
-            $elements = roleElementsModel::join("app_elements", "element_id")
-                ->where("role_id", $role->getRoleId())
+            $elements = roleElementsModel::join('app_elements', 'element_id')
+                ->where('role_id', $role->getRoleId())
                 ->getAll();
             $asignable = true;
             foreach ($elements as $element) {
@@ -239,7 +240,7 @@ class Settings extends Controller
             }
         }
         $result['roles'] = rolesModel::whereIn($asignables)->list();
-        if ($_POST['method'] == "EditUser") {
+        if ($_POST['method'] == 'EditUser') {
             $result['formData'] = usersModel::find($_POST['id'])
                 ->toArray();
         }

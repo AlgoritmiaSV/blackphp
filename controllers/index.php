@@ -17,7 +17,7 @@ class Index extends Controller
         $this->session_required();
         $this->view->data['title'] = _("Home");
         $this->view->standard_menu();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
         $this->view->data['content_id'] = 'home_content';
         $this->view->data['content'] = $this->view->render('content_loader', true);
         $this->view->render('main');
@@ -33,7 +33,7 @@ class Index extends Controller
         }
         foreach ($this->view->data['modules'] as $key => $module) {
             $this->view->data['module'] = $module['module_url'];
-            $this->view->data['methods'] = availableMethodsModel::where('role_id', Session::get("user/role_id"))
+            $this->view->data['methods'] = availableMethodsModel::where('role_id', Session::get('user/role_id'))
                 ->where('module_id', $module['module_id'])
                 ->orderBy('method_order')->getAllArray();
             $this->view->data['modules'][$key]['module_menu'] = $this->view->render('generic_menu', true);

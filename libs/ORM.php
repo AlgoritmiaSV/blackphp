@@ -18,10 +18,10 @@ trait ORM
     private static $_select = array();
 
     /** @var string $_extra_select Columnas adicionales que se seleccionarán en una tabla */
-    private static $_extra_select = "";
+    private static $_extra_select = '';
 
     /** @var string $_modifier Modificador de la consulta (Ejemplo: DISTINCT) */
-    private static $_modifier = "";
+    private static $_modifier = '';
 
     /** @var array $_join Uniones (JOIN) dentro de la consulta */
     private static $_join = array();
@@ -67,8 +67,8 @@ trait ORM
         if (get_called_class() == "DB") {
             self::$_table_name = null;
         }
-        self::$_modifier = "";
-        self::$_extra_select = "";
+        self::$_modifier = '';
+        self::$_extra_select = '';
         self::$_offset = false;
         self::$_limit = false;
         self::$_ommit_status = false;
@@ -156,9 +156,9 @@ trait ORM
             }
         }
         self::init();
-        $now = Date("Y-m-d H:i:s");
+        $now = Date('Y-m-d H:i:s');
         if (self::$_timestamps) {
-            $user_id = Session::get("user/user_id") ?? 0;
+            $user_id = Session::get('user/user_id') ?? 0;
             if (empty($this->{$primary_key})) {
                 $this->setCreationUser($user_id);
                 $this->setCreationTime($now);
@@ -167,7 +167,7 @@ trait ORM
             $this->setEditionTime($now);
         }
         if (property_exists($this, "entity_id") && is_null($this->entity_id)) {
-            $this->entity_id = Session::get("entity/entity_id");
+            $this->entity_id = Session::get('entity/entity_id');
         }
         $data = get_object_vars($this);
         $sth = null;
@@ -178,7 +178,7 @@ trait ORM
             $fieldValues = ':' . implode(', :', array_keys($data));
             $sth = self::$_db->prepare("INSERT INTO $table_name ($fieldNames) VALUES ($fieldValues)");
         } else {
-            $fieldDetails = "";
+            $fieldDetails = '';
             foreach ($data as $key => $value) {
                 if ($key != $primary_key) {
                     $fieldDetails .= "$key=:$key,";
@@ -214,15 +214,15 @@ trait ORM
         }
 
         self::init();
-        $now = Date("Y-m-d H:i:s");
+        $now = Date('Y-m-d H:i:s');
         if (self::$_timestamps) {
-            $user_id = empty(Session::get("user/user_id")) ? 0 : Session::get("user/user_id");
+            $user_id = empty(Session::get('user/user_id')) ? 0 : Session::get('user/user_id');
             $data['edition_user'] = $user_id;
             $data['edition_time'] = $now;
         }
         $sth = null;
         $table_name = self::$_table_name;
-        $fieldDetails = "";
+        $fieldDetails = '';
         foreach ($data as $key => $value) {
             $fieldDetails .= "$key=:$key,";
         }
@@ -230,7 +230,7 @@ trait ORM
 
         # Where
         $wheres = array();
-        $prefix = "";
+        $prefix = '';
         foreach (self::$_where as $value) {
             if (is_array($value)) {
                 $var = str_replace(".", "_", $value[0]);
@@ -266,8 +266,8 @@ trait ORM
         if (self::$_soft_delete && !self::$_ommit_status) {
             $wheres[] = $prefix . "status != 0";
         }
-        if (property_exists(new static(), "entity_id") && !$entity && Session::get("entity") != null && Session::get("entity/entity_id") != null) {
-            $wheres[] = $prefix . "entity_id = " . Session::get("entity/entity_id");
+        if (property_exists(new static(), "entity_id") && !$entity && Session::get('entity') != null && Session::get('entity/entity_id') != null) {
+            $wheres[] = $prefix . "entity_id = " . Session::get('entity/entity_id');
         }
         $where = implode(" AND ", $wheres);
 
@@ -308,8 +308,8 @@ trait ORM
         $affected = 0;
         if (self::$_soft_delete) {
             if (self::$_timestamps) {
-                $this->setEditionUser(Session::get("user/user_id"));
-                $this->setEditionTime(Date("Y-m-d H:i:s"));
+                $this->setEditionUser(Session::get('user/user_id'));
+                $this->setEditionTime(Date('Y-m-d H:i:s'));
             }
             $this->setStatus(self::$_deleted_status);
             $affected = $this->save();
@@ -472,7 +472,7 @@ trait ORM
     public static function get($results = "FIRST", $objects = true)
     {
         $table_name = self::$_table_name;
-        $prefix = "";
+        $prefix = '';
         $entity = false;
         if (strpos($table_name, ",") !== false) {
             $objects = false;
@@ -496,7 +496,7 @@ trait ORM
         }
 
         # Join
-        $join = "";
+        $join = '';
         if (count(self::$_join) > 0) {
             foreach (self::$_join as $value) {
                 if (is_array($value)) {
@@ -556,8 +556,8 @@ trait ORM
         if (self::$_soft_delete && !self::$_ommit_status) {
             $wheres[] = $prefix . "status != 0";
         }
-        if (property_exists(new static(), "entity_id") && !$entity && !empty(Session::get("entity/entity_id"))) {
-            $wheres[] = $prefix . "entity_id = " . Session::get("entity/entity_id");
+        if (property_exists(new static(), "entity_id") && !$entity && !empty(Session::get('entity/entity_id'))) {
+            $wheres[] = $prefix . "entity_id = " . Session::get('entity/entity_id');
         }
         $where = implode(" AND ", $wheres);
 
@@ -566,7 +566,7 @@ trait ORM
         }
 
         # Order By
-        $order_by = "";
+        $order_by = '';
         if (count(self::$_order_by) > 0) {
             $order_by .= "ORDER BY ";
             $orders = array();
@@ -583,7 +583,7 @@ trait ORM
         }
 
         # Group By
-        $group_by = "";
+        $group_by = '';
         if (count(self::$_group_by) > 0) {
             $group_by .= "GROUP BY ";
             $groups = array();
@@ -597,9 +597,9 @@ trait ORM
 
         # Punto de partida y límite
         # MySQL Limit
-        $limit = "";
+        $limit = '';
         # SQL Server TOP
-        $top = "";
+        $top = '';
         if (is_numeric($results)) {
             self::$_limit = $results;
         }
@@ -764,7 +764,7 @@ trait ORM
     {
         $argv = func_get_args();
         $argc = func_num_args();
-        $select = "";
+        $select = '';
         if ($argc > 0 && is_bool($argv[$argc - 1]) && $argv[$argc - 1]) {
             $argc--;
             $select = "*, ";
@@ -773,7 +773,7 @@ trait ORM
             $id = self::$_primary_key;
             $class = get_called_class();
             $vars = get_object_vars(new $class);
-            $text = "";
+            $text = '';
             foreach (array_keys($vars) as $key) {
                 if ($key == $id) {
                     continue;
@@ -880,7 +880,7 @@ trait ORM
         $id = self::$_primary_key;
         $class = get_called_class();
         $vars = get_object_vars(new $class);
-        $text = "";
+        $text = '';
         foreach (array_keys($vars) as $key) {
             if ($key == $id) {
                 continue;
@@ -1028,7 +1028,7 @@ trait ORM
     {
         $fieldNames = func_get_args();
         $class = new static();
-        $result = "";
+        $result = '';
         foreach ($fieldNames as $name) {
             if ($name == "*" || property_exists($class, $name)) {
                 if (strlen($result) > 0) {
@@ -1046,7 +1046,7 @@ trait ORM
      * 
      * Devuelve el catálogo de valores definidos para un campo en la tabla app_catalogs,
      * en un arreglo asociativo de la forma {id:"id", text:"text"}.
-     * Ejemplo de uso: $userStatuses = usersModel::catalog("status");
+     * Ejemplo de uso: $userStatuses = usersModel::catalog('status');
      * 
      * @param string $columnName Nombre de la columna de la que se buscará el catálogo de valores
      * 
@@ -1054,12 +1054,12 @@ trait ORM
      */
     public static function catalog(string $columnName, mixed $exclude = [])
     {
-        $catalogModel = appCatalogsModel::where("table_name", self::$_table_name)
-            ->where("column_name", $columnName);
+        $catalogModel = appCatalogsModel::where('table_name', self::$_table_name)
+            ->where('column_name', $columnName);
         if (is_array($exclude) && count($exclude) > 0) {
             $catalogModel->whereNotIn($exclude, "field_value");
         } elseif (is_numeric($exclude)) {
-            $catalogModel->where("field_value", "!=", $exclude);
+            $catalogModel->where('field_value', "!=", $exclude);
         }
         return $catalogModel->list("field_value", "description");
     }
@@ -1077,7 +1077,7 @@ class DB
 {
     use ORM;
 
-    private static $_table_name = "";
+    private static $_table_name = '';
 
     private static $_soft_delete = false;
 

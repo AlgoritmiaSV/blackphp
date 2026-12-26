@@ -46,14 +46,14 @@ class User extends Controller
     public function load_form_data()
     {
         $result = [];
-        if (Session::get("user/user_id") == null && $_POST['method'] != "SetNewPassword") {
+        if (Session::get('user/user_id') == null && $_POST['method'] != "SetNewPassword") {
             $result = $this->LoadLoginForm();
         } else {
             switch ($_POST['method']) {
-                case "MyAccount":
+                case 'MyAccount':
                     $result = $this->LoadMyAccountForm();
                     break;
-                case "SetNewPassword":
+                case 'SetNewPassword':
                     $result = $this->LoadNewPasswordForm();
                     break;
             }
@@ -83,10 +83,10 @@ class User extends Controller
         }
         unset($locale);
 
-        $user = usersModel::find(Session::get("user/user_id"));
+        $user = usersModel::find(Session::get('user/user_id'));
         $result['update'] = [
-            'theme_id' => Session::get("theme_id"),
-            'locale' => Session::get("locale"),
+            'theme_id' => Session::get('theme_id'),
+            'locale' => Session::get('locale'),
             'user_name' => $user->getUserName(),
             'nickname' => $user->getNickname()
         ];
@@ -95,7 +95,7 @@ class User extends Controller
 
     private function LoadNewPasswordForm()
     {
-        $user = usersModel::find(Session::get("password_user_id"));
+        $user = usersModel::find(Session::get('password_user_id'));
         $result = [
             'update' => [
                 'user_id' => $user->getUserId(),
@@ -119,16 +119,16 @@ class User extends Controller
         $request = http::getRequestData();
         if (empty($request['nickname'])) {
             ApiResponse::error(
-                code: "REQUIRED_FIELD",
+                code: 'REQUIRED_FIELD',
                 title: _("Error"),
                 message: _("Bad request")
             );
         }
 
-        $user = usersModel::findBy("nickname", $request['nickname']);
+        $user = usersModel::findBy('nickname', $request['nickname']);
         if (!$user->exists()) {
             ApiResponse::error(
-                code: "AUTH_INVALID_CREDENTIALS",
+                code: 'AUTH_INVALID_CREDENTIALS',
                 title: _("Error"),
                 message: _("Bad user or password")
             );
@@ -136,12 +136,12 @@ class User extends Controller
 
         # Verificar número de intentos fallidos en los últimos cinco minutos
         $date_time = Date("Y-m-d H:i:s", time() - 300);
-        $attemps = loginAttempsModel::where("user_id", $user->getUserId())
-            ->where("date_time", ">=", $date_time)
+        $attemps = loginAttempsModel::where('user_id', $user->getUserId())
+            ->where('date_time', ">=", $date_time)
             ->count();
         if ($attemps >= 3) {
             ApiResponse::error(
-                code: "AUTH_LOGIN_RATE_LIMIT",
+                code: 'AUTH_LOGIN_RATE_LIMIT',
                 title: _("Error"),
                 message: _("Too many failed attempts, try again in five minutes")
             );
@@ -155,10 +155,10 @@ class User extends Controller
         }
 
         # Obtener la dirección IP y el navegador
-        $now = Date("Y-m-d H:i:s");
+        $now = Date('Y-m-d H:i:s');
         $user_agent = $_SERVER['HTTP_USER_AGENT'];
         $ipv4 = $this->getRealIP();
-        $browser = browsersModel::where("user_agent", $user_agent)
+        $browser = browsersModel::where('user_agent', $user_agent)
             ->get();
         if (!$browser->exists()) {
             $parser = new UserAgentParser();
@@ -181,28 +181,28 @@ class User extends Controller
             $threshold = new DateTime();
             $threshold->sub(new DateInterval('P90D'));
             if ($passwordChanged < $threshold) {
-                Session::set("password_user_id", $user->getUserId());
+                Session::set('password_user_id', $user->getUserId());
                 ApiResponse::success(actions: [
                     'redirect' => "/User/SetNewPassword/"
                 ]);
             }
 
             # Cargar los datos del usuario a la sesión actual
-            Session::set("user", $user->toArray());
+            Session::set('user', $user->toArray());
 
             # Guardar en la sesión el identificador del equipo del usuario
-            Session::set("blackphp_device_code", $request['blackphp_device_code']);
+            Session::set('blackphp_device_code', $request['blackphp_device_code']);
 
             # Cargar el idioma del usuario
             if (!empty($user->getLocale())) {
-                Session::set("lang", explode("_", $user->getLocale())[0]);
+                Session::set('lang', explode("_", $user->getLocale())[0]);
             }
 
             # Cargar el tema del usuario
             if (!empty($user->getThemeId())) {
                 $theme = appThemesModel::find($user->getThemeId());
-                Session::set("theme_id", $theme->getThemeId());
-                Session::set("theme_url", $theme->getThemeUrl());
+                Session::set('theme_id', $theme->getThemeId());
+                Session::set('theme_url', $theme->getThemeUrl());
             }
 
             # Guardar un registro del inicio de sesión
@@ -218,27 +218,27 @@ class User extends Controller
             # Cargar los módulos a la sesión actual
             Session::set(
                 "modules",
-                availableModulesModel::where("role_id", $user->getRoleId())
-                    ->orderBy("module_order")
+                availableModulesModel::where('role_id', $user->getRoleId())
+                    ->orderBy('module_order')
                     ->getAllArray()
             );
 
             # Cargar los permisos del usuario
             $permissions = [];
-            $elements = roleElementsModel::where("role_id", $user->getRoleId())
-                ->join("app_elements", "element_id")
+            $elements = roleElementsModel::where('role_id', $user->getRoleId())
+                ->join('app_elements', 'element_id')
                 ->getAll();
             foreach ($elements as $element) {
                 $permissions[$element['element_key']] = $element['permissions'];
             }
-            Session::set("permissions", $permissions);
+            Session::set('permissions', $permissions);
 
             # Generación de JWT
             $data = [];
             if (http::isApiRequest()) {
                 $payload = [
                     'entity' => [
-                        'entity_id' => Session::get("entity/entity_id")
+                        'entity_id' => Session::get('entity/entity_id')
                     ],
                     'user' => [
                         'user_id' => $user->getUserId(),
@@ -263,7 +263,7 @@ class User extends Controller
                 'ip_address' => $ipv4
             ])->save();
             ApiResponse::error(
-                code: "AUTH_INVALID_CREDENTIALS",
+                code: 'AUTH_INVALID_CREDENTIALS',
                 title: _("Error"),
                 message: _("Bad user or password")
             );
@@ -296,21 +296,21 @@ class User extends Controller
         $this->session_required();
         $this->view->data['title'] = _("My account");
         $this->view->standard_form();
-        $this->view->add("scripts", "js", [
+        $this->view->add('scripts', 'js', [
             "public/scripts/profile.js"
         ]);
-        $this->view->add("styles", "css", [
+        $this->view->add('styles', 'css', [
             "public/styles/profile.css"
         ]);
 
-        $profileImage = "entities/" . Session::get("entity/entity_subdomain") . "/users/" . Session::get("user/user_id") . "-profile.jpg";
+        $profileImage = "entities/" . Session::get('entity/entity_subdomain') . "/users/" . Session::get('user/user_id') . "-profile.jpg";
         if (!file_exists($profileImage)) {
             $profileImage = "public/images/user.png";
         }
         $this->view->data['profile_image'] = $profileImage;
 
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $this->view->data['content'] = $this->view->render("user/my_account", true);
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $this->view->data['content'] = $this->view->render('user/my_account', true);
         $this->view->render('main');
     }
 
@@ -325,25 +325,25 @@ class User extends Controller
     {
         $this->session_required("json");
 
-        $user = usersModel::find(Session::get("user/user_id"));
-        if ($_POST['theme_id'] != Session::get("theme_id")) {
+        $user = usersModel::find(Session::get('user/user_id'));
+        if ($_POST['theme_id'] != Session::get('theme_id')) {
             $user->setThemeId($_POST['theme_id']);
             $theme = appThemesModel::find($_POST['theme_id']);
-            Session::set("theme_id", $theme->getThemeId());
-            Session::set("theme_url", $theme->getThemeUrl());
+            Session::set('theme_id', $theme->getThemeId());
+            Session::set('theme_url', $theme->getThemeUrl());
         }
-        if ($_POST['locale'] != Session::get("locale")) {
+        if ($_POST['locale'] != Session::get('locale')) {
             $user->setLocale($_POST['locale']);
-            Session::set("locale", $_POST['locale']);
-            Session::set("lang", explode("_", $_POST['locale'])[0]);
+            Session::set('locale', $_POST['locale']);
+            Session::set('lang', explode("_", $_POST['locale'])[0]);
         }
-        if ($_POST['user_name'] != Session::get("user/user_name")) {
+        if ($_POST['user_name'] != Session::get('user/user_name')) {
             $user->setUserName($_POST['user_name']);
-            Session::set("user/user_name", $_POST['user_name']);
+            Session::set('user/user_name', $_POST['user_name']);
         }
         $user->save();
 
-        $dir = "entities/" . Session::get("entity/entity_subdomain") . "/";
+        $dir = "entities/" . Session::get('entity/entity_subdomain') . "/";
         if ($_SERVER['SERVER_NAME'] == $_SERVER['SERVER_ADDR']) {
             $dir = "entities/local/";
         }
@@ -353,7 +353,7 @@ class User extends Controller
         }
 
         if (!empty($_FILES['profile']['name'])) {
-            $file = $dir . Session::get("user/user_id") . "-profile.jpg";
+            $file = $dir . Session::get('user/user_id') . "-profile.jpg";
             if (file_exists($file)) {
                 unlink($file);
             }
@@ -361,7 +361,7 @@ class User extends Controller
         }
 
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: [
@@ -380,17 +380,17 @@ class User extends Controller
     public function ChangePassword()
     {
         $this->session_required("json");
-        $user = usersModel::find(Session::get("user/user_id"));
+        $user = usersModel::find(Session::get('user/user_id'));
         if (md5($_POST['current_password']) != $user->getPassword() && !password_verify($_POST['current_password'], $user->getPasswordHash())) {
             ApiResponse::error(
-                code: "AUTH_INVALID_CREDENTIALS",
+                code: 'AUTH_INVALID_CREDENTIALS',
                 title: _("Error"),
                 message: _("Incorrect password")
             );
         }
         if ($_POST['new_password'] != $_POST['confirm_password']) {
             ApiResponse::error(
-                code: "VALIDATION_ERROR",
+                code: 'VALIDATION_ERROR',
                 title: _("Error"),
                 message: _("Passwords do not match")
             );
@@ -399,7 +399,7 @@ class User extends Controller
         $validate = $this->ValidatePassword($_POST['new_password']);
         if ($validate !== true) {
             ApiResponse::error(
-                code: "VALIDATION_ERROR",
+                code: 'VALIDATION_ERROR',
                 title: _("Error"),
                 message: implode("<br>", $validate)
             );
@@ -410,7 +410,7 @@ class User extends Controller
         $user->save();
 
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: ['reload' => true]
@@ -419,14 +419,14 @@ class User extends Controller
 
     public function SetNewPassword()
     {
-        if (Session::get("password_user_id") == null) {
+        if (Session::get('password_user_id') == null) {
             header("Location: /");
             return;
         }
         $this->view->data['title'] = _("Change password");
         $this->view->standard_form();
-        $this->view->data['nav'] = "";
-        $this->view->data['content'] = $this->view->render("user/change_password", true);
+        $this->view->data['nav'] = '';
+        $this->view->data['content'] = $this->view->render('user/change_password', true);
         $this->view->render('main');
     }
 
@@ -438,7 +438,7 @@ class User extends Controller
         $user = usersModel::find($_POST['user_id']);
         if (!$user->exists()) {
             ApiResponse::error(
-                code: "REQUIRED_FIELD",
+                code: 'REQUIRED_FIELD',
                 title: _("Error"),
                 message: _("Bad request")
             );
@@ -447,7 +447,7 @@ class User extends Controller
         # La contraseña actual es incorrecta
         if (md5($_POST['current_password']) != $user->getPassword() && !password_verify($_POST['current_password'], $user->getPasswordHash())) {
             ApiResponse::error(
-                code: "AUTH_INVALID_CREDENTIALS",
+                code: 'AUTH_INVALID_CREDENTIALS',
                 title: _("Error"),
                 message: _("Incorrect password")
             );
@@ -456,7 +456,7 @@ class User extends Controller
         # Las contraseñas no coinciden
         if ($_POST['new_password'] != $_POST['confirm_password']) {
             ApiResponse::error(
-                code: "VALIDATION_ERROR",
+                code: 'VALIDATION_ERROR',
                 title: _("Error"),
                 message: _("Passwords do not match")
             );
@@ -468,7 +468,7 @@ class User extends Controller
         $validate = $this->ValidatePassword($_POST['new_password']);
         if ($validate !== true) {
             ApiResponse::error(
-                code: "VALIDATION_ERROR",
+                code: 'VALIDATION_ERROR',
                 title: _("Error"),
                 message: implode("<br>", $validate)
             );
@@ -478,13 +478,13 @@ class User extends Controller
         $user->set([
             'password' => "HASH",
             'password_hash' => password_hash($_POST['new_password'], PASSWORD_BCRYPT),
-            'password_changed' => Date("Y-m-d H:i:s")
+            'password_changed' => Date('Y-m-d H:i:s')
         ]);
         $user->save();
         Session::unset("password_user_id");
 
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Changes have been saved"),
             actions: ['redirect' => "/"]

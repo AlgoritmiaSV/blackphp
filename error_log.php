@@ -41,13 +41,13 @@ $html_begin = '<!Doctype html>
     </head>
     <body>
         <header>
-            <h1>Error log for ' . $_SERVER["HTTP_HOST"] . '</h1>
+            <h1>Error log for ' . $_SERVER['HTTP_HOST'] . '</h1>
             <a href="error_log.php?mode=text">Download text file</a> |
             <a href="advances.php">Advances</a> |
         </header>
         <article>
             <pre>';
-$text = "";
+$text = '';
 $text .= "\r\n            ERROR LOG\r\n";
 $text .= "    Generated " . Date("Y-m-d H:i:s", time() + $time_diff) . "\r\n";
 $text .= "           By: Edwin Fajardo.\r\n";
@@ -62,7 +62,7 @@ $html_end = '            </pre>
         </article>
     </body>
 </html>';
-if (!isset($_GET["mode"]) || $_GET["mode"] != "text") {
+if (!isset($_GET['mode']) || $_GET['mode'] != "text") {
     echo $html_begin;
     echo $text;
     echo $html_end;

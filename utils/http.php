@@ -8,23 +8,23 @@ class http
     public static function get_param($name, $method = "get")
     {
         switch ($method) {
-            case "get":
+            case 'get':
                 if (isset($_GET[$name]))
                     return (string) $_GET[$name];
                 break;
-            case "post":
+            case 'post':
                 if (isset($_POST[$name]))
                     return (string) $_POST[$name];
                 break;
-            case "request":
+            case 'request':
                 if (isset($_REQUEST[$name]))
                     return (string) $_REQUEST[$name];
                 break;
-            case "server":
+            case 'server':
                 if (isset($_SERVER[$name]))
                     return (string) $_SERVER[$name];
                 break;
-            case "session":
+            case 'session':
                 if (isset($_SESSION[$name]))
                     return (string) $_SESSION[$name];
                 break;
@@ -35,7 +35,7 @@ class http
     public static function set_param($name, $value, $method = "session")
     {
         switch ($method) {
-            case "session":
+            case 'session':
                 $_SESSION[$name] = $value;
                 break;
         }
@@ -44,10 +44,10 @@ class http
     public static function unset_param($name, $method = "session")
     {
         switch ($method) {
-            case "session":
+            case 'session':
                 unset($_SESSION[$name]);
                 break;
-            case "post":
+            case 'post':
                 unset($_POST[$name]);
                 break;
         }

@@ -66,7 +66,7 @@ class View
         foreach ($this->data as $key => $value) {
             if (is_array($value)) {
                 $first = true;
-                $text = "";
+                $text = '';
                 $array_key = "[[ $key ]]";
                 $begin = strpos($template, $array_key);
                 if ($begin === false) {
@@ -146,7 +146,7 @@ class View
     public function add(string $type, string $extension, array $files)
     {
         foreach ($files as $file) {
-            $filename = "public/themes/" . Session::get("theme_url") . "/" . $file;
+            $filename = "public/themes/" . Session::get('theme_url') . "/" . $file;
             if (!file_exists($filename)) {
                 $filename = "public/" . $file;
             }
@@ -206,7 +206,7 @@ class View
             'scripts/bpscript.min.js',
             'scripts/table_sorting.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang
@@ -244,7 +244,7 @@ class View
             'external/js/image-uploader.js',
             'scripts/bpscript.min.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang
@@ -280,7 +280,7 @@ class View
             'node_modules/sweetalert2/dist/sweetalert2.all.min.js',
             'scripts/bpscript.min.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang
@@ -313,7 +313,7 @@ class View
             'scripts/charts.js',
             'scripts/bpscript.min.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang
@@ -343,7 +343,7 @@ class View
             'scripts/menu.js',
             'scripts/bpscript.min.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang
@@ -372,7 +372,7 @@ class View
             'node_modules/select2/dist/js/select2.min.js',
             'scripts/bpscript.min.js'
         ]);
-        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get("lang") . '.js';
+        $select2_lang = 'node_modules/select2/dist/js/i18n/' . Session::get('lang') . '.js';
         if (file_exists($select2_lang)) {
             $this->add("scripts", "js", [
                 $select2_lang

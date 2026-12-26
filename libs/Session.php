@@ -73,8 +73,8 @@ class Session
      * 
      * @param string $key La clave del valor solicitado, que puede estar expresada de manera simple o en multinivel separado
      * por pleca. Por ejemplo:
-     * Session::get("user") equivale a $_SESSION["user"]
-     * Session::get("user/user_id") equivale a $_SESSION["user"]["user_id"]
+     * Session::get('user') equivale a $_SESSION['user']
+     * Session::get('user/user_id') equivale a $_SESSION['user']['user_id']
      * 
      * @return mixed|null El valor solicitado, o null, si no existe.
      */

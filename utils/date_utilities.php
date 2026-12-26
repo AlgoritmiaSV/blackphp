@@ -87,11 +87,11 @@ class date_utilities
             _("Friday"),
             _("Saturday")
         );
-        $date = "";
+        $date = '';
         if ($dayname) {
             $date = _($days[$time_data[3]]) . ', ';
         }
-        if (Session::get("lang") == "es") {
+        if (Session::get('lang') == "es") {
             $date .= $time_data[2] . ' de ' . _(self::$months[$time_data[1]]) . ' de ' . $time_data[0];
         } else {
             $date .= self::$months[$time_data[1]] . ' ' . $time_data[2] . ', ' . $time_data[0];
@@ -116,7 +116,7 @@ class date_utilities
         $time_end = strtotime($end);
         $begin_data = array(Date("Y", $time_begin), Date("n", $time_begin) - 1, Date("d", $time_begin));
         $end_data = array(Date("Y", $time_end), Date("n", $time_end) - 1, Date("d", $time_end));
-        $interval_str = "";
+        $interval_str = '';
         if ($begin_data[0] == $end_data[0]) {
             if ($begin_data[1] == $end_data[1]) {
                 $interval_str = 'del ' . $begin_data[2] . ' al ' . $end_data[2] . ' de ' . self::$months[$end_data[1]] . ' de ' . $end_data[0];
@@ -141,7 +141,7 @@ class date_utilities
     public static function hour($date_str)
     {
         $time = strtotime($date_str);
-        return Date("h:i a", $time);
+        return Date('h:i a', $time);
     }
 
     /**
@@ -176,7 +176,7 @@ class date_utilities
     {
         $time = new DateTime($time_string);
         $ago = $time->diff(new DateTime());
-        $string = "";
+        $string = '';
         if ($ago->y > 0) {
             $string = $ago->y . " " . ($ago->y == 1 ? _("year") : _("years"));
         }
@@ -227,7 +227,7 @@ class date_utilities
     {
         $time = new DateTime($time_string);
         $ago = $time->diff(new DateTime());
-        $string = "";
+        $string = '';
         if ($ago->y > 0) {
             $string = ($text ? text_utilities::number_to_text($ago->y) : $ago->y) . " " . ($ago->y == 1 ? _("year") : _("years"));
         }
@@ -262,7 +262,7 @@ class date_utilities
     public static function format(&$date, $format)
     {
         if (empty($date) || $date == "0000-00-00") {
-            $date = "";
+            $date = '';
         } else {
             $date_time = date_create($date);
             $date = date_format($date_time, $format);
@@ -278,7 +278,7 @@ class date_utilities
         $month = intval($year_month[1]);
         while ($from <= $to) {
             $month_name = _(self::$months[$month - 1]);
-            $list[] = array("id" => $from, "text" => ucfirst($month_name) . " " . $year);
+            $list[] = array('id' => $from, 'text' => ucfirst($month_name) . " " . $year);
             if ($month == 12) {
                 $year++;
             }

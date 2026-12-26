@@ -19,16 +19,16 @@ trait Entity
         if (!empty($subdomain) && !preg_match('/^[a-z][a-z0-9]{0,30}$/', $subdomain)) {
             $this->view->data['title'] = _("Installation");
             $this->view->standard_error();
-            $this->view->data['nav'] = "";
-            $this->view->data['content'] = $this->view->render("installation/invalid_subdomain", true);
+            $this->view->data['nav'] = '';
+            $this->view->data['content'] = $this->view->render('installation/invalid_subdomain', true);
             $this->view->render('main');
             exit();
         }
 
         $this->view->data['title'] = _("Installation");
         $this->view->standard_form();
-        $this->view->restrict[] = Session::get("user/user_id") == null ? "inside_installation" : "outside_installation";
-        $this->view->data['content'] = $this->view->render("installation/entity_data", true);
+        $this->view->restrict[] = Session::get('user/user_id') == null ? "inside_installation" : "outside_installation";
+        $this->view->data['content'] = $this->view->render('installation/entity_data', true);
         $this->view->render('main');
     }
 
@@ -45,52 +45,52 @@ trait Entity
     public function SaveEntity()
     {
         $request = http::getRequestData();
-        $time = Date("Y-m-d H:i:s");
-        $today = Date("Y-m-d");
+        $time = Date('Y-m-d H:i:s');
+        $today = Date('Y-m-d');
 
         if (empty($request['entity_name'])) {
             ApiResponse::error(
-                code: "REQUIRED_FIELD",
+                code: 'REQUIRED_FIELD',
                 title: _("Error"),
                 message: _("Bad request")
             );
         }
 
         # Validando tipo de sesión
-        if (Session::get("entity/entity_id") == null) {
+        if (Session::get('entity/entity_id') == null) {
             # Si es nueva instalación, se valida el dominio
             $reserved_subdomains = ["www", "installer", "local"];
 
             if ($_SERVER['SERVER_NAME'] != $_SERVER['SERVER_ADDR']) {
                 if (empty($_POST['subdomain'])) {
                     ApiResponse::error(
-                        code: "VALIDATION_ERROR",
+                        code: 'VALIDATION_ERROR',
                         title: _("Error"),
                         message: _("No subdomain chosen")
                     );
                 }
             }
-            $entity = entitiesModel::where("entity_subdomain", $request['subdomain'])
+            $entity = entitiesModel::where('entity_subdomain', $request['subdomain'])
                 ->get()
                 ->toArray();
             if (isset($entity['entity_id']) || in_array($request['subdomain'], $reserved_subdomains)) {
                 ApiResponse::error(
-                    code: "VALIDATION_ERROR",
+                    code: 'VALIDATION_ERROR',
                     title: _("Error"),
                     message: sprintf(_("The subdomain %s is not available"), $_POST['subdomain'])
                 );
             }
         }
 
-        $entity = entitiesModel::find(Session::get("entity/entity_id"));
+        $entity = entitiesModel::find(Session::get('entity/entity_id'));
         $subdomain = empty($_POST['subdomain']) ? $entity->getEntitySubdomain() : $_POST['subdomain'];
         if (empty($entity->getEntityId())) {
             $entity->set([
                 'entity_subdomain' => $subdomain,
                 'entity_begin' => $today,
-                'creation_installer' => Session::get("installer_id"),
+                'creation_installer' => Session::get('installer_id'),
                 'creation_time' => $time,
-                'edition_installer' => Session::get("installer_id"),
+                'edition_installer' => Session::get('installer_id'),
                 'installer_edition_time' => $time
             ]);
         }
@@ -98,7 +98,7 @@ trait Entity
             'entity_name' => $request['entity_name'],
             'app_name' => empty($request['app_name']) ? ucfirst($subdomain) : $request['app_name'],
             'entity_slogan' => $request['entity_slogan'],
-            'edition_user' => Session::get("user/user_id") == null ? 0 : Session::get("user/user_id"),
+            'edition_user' => Session::get('user/user_id') == null ? 0 : Session::get('user/user_id'),
             'user_edition_time' => $time
         ]);
         $entity->save();
@@ -139,7 +139,7 @@ trait Entity
             $reload = true;
         }
         ApiResponse::success(
-            code: "UPDATED",
+            code: 'UPDATED',
             title: _("Success"),
             message: _("Installation completed successfully"),
             actions: [

@@ -52,14 +52,14 @@ class Controller
         }
 
         #2 Extrayendo información del sistema
-        $system = Session::get("system");
+        $system = Session::get('system');
         if (empty($system)) {
             if (file_exists("app_info.json")) {
                 $system = json_decode(file_get_contents("app_info.json"), true);
             } else {
                 $system = array('app_name' => "BlackPHP");
             }
-            Session::set("system", $system);
+            Session::set('system', $system);
         }
         $this->view->data['app_name'] = $system['app_name'];
         $this->view->data['user_manual'] = $system['user_manual'];
@@ -75,21 +75,21 @@ class Controller
         #4 Idioma regional (Por defecto = en_US)
         $locale = "en_US";
         $lang = "en";
-        if (empty(Session::get("locale"))) {
+        if (empty(Session::get('locale'))) {
             if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
                 $browser_language = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
                 if ($browser_language == "es") {
                     $locale = "es_ES";
                     $lang = "es";
                 }
-                Session::set("locale", $locale);
-                Session::set("lang", $lang);
+                Session::set('locale', $locale);
+                Session::set('lang', $lang);
             }
         } else {
-            $locale = Session::get("locale");
-            $lang = Session::get("lang");
+            $locale = Session::get('locale');
+            $lang = Session::get('lang');
         }
-        $charset = Session::get("charset") ?? "UTF-8";
+        $charset = Session::get('charset') ?? "UTF-8";
         $this->view->data['lang'] = $lang;
 
         if (defined('LC_MESSAGES')) {
@@ -114,19 +114,19 @@ class Controller
         #8 Entidad
         $entity = array();
         $options = array();
-        if (Session::get("entity") == null) {
+        if (Session::get('entity') == null) {
             # If SERVER_NAME == IP address (SERVER_ADDR), then get the first entity from database
             if (http::isIpAddress($_SERVER['SERVER_NAME'])) {
                 # Primera entidad de la tabla
                 $entity = entityDataModel::first()
                     ->toArray();
-                Session::set("server_name", "localhost");
+                Session::set('server_name', "localhost");
             } else {
                 # Subdominio de la entidad
                 $server_name = explode(".", $_SERVER['SERVER_NAME']);
                 $subdomain = $server_name[0];
                 if ($subdomain != "installer") {
-                    $entity = entityDataModel::findBy("entity_subdomain", $subdomain)
+                    $entity = entityDataModel::findBy('entity_subdomain', $subdomain)
                         ->toArray();
                     if (empty($entity['entity_id'])) {
                         $protocol = "http";
@@ -141,7 +141,7 @@ class Controller
                         return;
                     }
                 }
-                Session::set("server_name", $_SERVER['SERVER_NAME']);
+                Session::set('server_name', $_SERVER['SERVER_NAME']);
             }
 
             # Moneda
@@ -149,21 +149,21 @@ class Controller
                 $entity['currency_symbol'] = "$";
             }
 
-            Session::set("entity", $entity);
+            Session::set('entity', $entity);
 
             $option_list = entityOptionsModel::select("option_key", "option_value")
-                ->join("app_options", "option_id")
+                ->join('app_options', 'option_id')
                 ->getAll();
             $options = array();
             foreach ($option_list as $item) {
                 $options[$item['option_key']] = $item['option_value'];
             }
-            Session::set("options", $options);
+            Session::set('options', $options);
         } else {
-            $entity = Session::get("entity");
-            $options = Session::get("options");
+            $entity = Session::get('entity');
+            $options = Session::get('options');
         }
-        $this->view->data['modules'] = Session::get("modules");
+        $this->view->data['modules'] = Session::get('modules');
 
         # Directorio y logo
         if (!empty($entity['entity_subdomain'])) {
@@ -172,7 +172,7 @@ class Controller
             $this->store_dir = "entities/local/";
         }
         $this->view->data['entity_dir'] = $this->store_dir;
-        $logoSufix = Session::get("branch/branch_id") ?? "";
+        $logoSufix = Session::get('branch/branch_id') ?? "";
         $logo = glob($this->store_dir . "logo" . $logoSufix . ".*")[0];
         if (empty($logo)) {
             $logo = glob($this->store_dir . "logo.*")[0];
@@ -184,15 +184,15 @@ class Controller
 
         #6 Verificación de usuario
         $userPhoto = "public/images/user.png";
-        if (Session::get("user/user_id") != null) {
-            $this->view->data['user_name'] = Session::get("user/user_name");
-            $this->view->data['nickname'] = Session::get("user/nickname");
+        if (Session::get('user/user_id') != null) {
+            $this->view->data['user_name'] = Session::get('user/user_name');
+            $this->view->data['nickname'] = Session::get('user/nickname');
 
-            $profilePhoto = $this->store_dir . "users/" . Session::get("user/user_id") . "-profile.jpg";
+            $profilePhoto = $this->store_dir . "users/" . Session::get('user/user_id') . "-profile.jpg";
             if (file_exists($profilePhoto)) {
                 $userPhoto = $profilePhoto;
             }
-        } elseif (Session::get("installer_id") == null) {
+        } elseif (Session::get('installer_id') == null) {
             $this->view->restrict = array("user");
         }
         $this->view->data['user_photo'] = $userPhoto;
@@ -210,16 +210,16 @@ class Controller
         }
 
         #10 Tema por defecto
-        if (Session::get("theme_id") == null) {
+        if (Session::get('theme_id') == null) {
             $theme = appThemesModel::first();
-            Session::set("theme_id", $theme->getThemeId());
-            Session::set("theme_url", $theme->getThemeUrl());
+            Session::set('theme_id', $theme->getThemeId());
+            Session::set('theme_url', $theme->getThemeUrl());
             $this->view->data['theme_id'] = $theme->getThemeId();
             $this->view->data['theme_url'] = $theme->getThemeUrl();
         }
 
         #11 Ajuste del texto en tablas
-        $this->view->data['table_text_wrapping'] = Session::get("options/table_text_wrapping");
+        $this->view->data['table_text_wrapping'] = Session::get('options/table_text_wrapping');
     }
 
     /**
@@ -232,17 +232,17 @@ class Controller
     {
         if ($type == 'json') {
             ApiResponse::error(
-                code: "SYSTEM_UNDER_MAINTENANCE",
+                code: 'SYSTEM_UNDER_MAINTENANCE',
                 title: _("Error"),
                 message: _("System under maintenance")
             );
         } elseif ($type == 'internal') {
-            $this->view->render("main/maintenance");
+            $this->view->render('main/maintenance');
         } else {
             $this->view->data['title'] = _("System under maintenance");
             $this->view->standard_error();
-            $this->view->data['nav'] = "";
-            $this->view->data['content'] = $this->view->render("main/maintenance", true);
+            $this->view->data['nav'] = '';
+            $this->view->data['content'] = $this->view->render('main/maintenance', true);
             $this->view->render('clean_main');
         }
         exit();
@@ -259,24 +259,24 @@ class Controller
      */
     protected function session_required($type = 'html', $module = "")
     {
-        if (Session::get("user/user_id") != null) {
+        if (Session::get('user/user_id') != null) {
             if (!empty($module)) {
-                $module = appModulesModel::findBy("module_url", $module);
-                $perms = roleModulesModel::where("module_id", $module->getModuleId())
-                    ->where("role_id", Session::get("user/role_id"))
+                $module = appModulesModel::findBy('module_url', $module);
+                $perms = roleModulesModel::where('module_id', $module->getModuleId())
+                    ->where('role_id', Session::get('user/role_id'))
                     ->get();
                 if (empty($perms->getRoleModuleId())) {
                     if ($type == 'json') {
                         ApiResponse::error(
-                            code: "INSUFFICIENT_PERMISSIONS",
+                            code: 'INSUFFICIENT_PERMISSIONS',
                             title: _("Error"),
                             message: _("You do not have permissions to perform this operation")
                         );
                     } else {
                         $this->view->data['title'] = _("Not authorized");
                         $this->view->standard_error();
-                        $this->view->data['nav'] = $this->view->render("main/nav", true);
-                        $this->view->data['content'] = $this->view->render("main/forbidden", true);
+                        $this->view->data['nav'] = $this->view->render('main/nav', true);
+                        $this->view->data['content'] = $this->view->render('main/forbidden', true);
                         $this->view->render('main');
                     }
                     exit();
@@ -286,21 +286,21 @@ class Controller
         }
         if ($type == 'json') {
             ApiResponse::error(
-                code: "AUTH_REQUIRED",
+                code: 'AUTH_REQUIRED',
                 title: _("Error"),
                 message: _("You are not logged in")
             );
         } elseif ($type == 'internal') {
-            $this->view->render("main/error");
+            $this->view->render('main/error');
         } else {
             $this->view->data['title'] = _("Log in");
             $this->view->standard_form();
-            $this->view->add("styles", "css", [
+            $this->view->add('styles', 'css', [
                 "styles/login.css"
             ]);
-            $this->view->data['nav'] = "";
-            $this->view->data['about'] = sprintf(_("About %s"), Session::get("system/app_name"));
-            $this->view->data['content'] = $this->view->render("login", true);
+            $this->view->data['nav'] = '';
+            $this->view->data['about'] = sprintf(_("About %s"), Session::get('system/app_name'));
+            $this->view->data['content'] = $this->view->render('login', true);
             $this->view->render('main');
         }
         exit();
@@ -344,21 +344,21 @@ class Controller
             $this->view->data['cr_user_name'] = $creator->getUserName();
             $this->view->data['cr_time'] = Dates::isoToString($element['creation_time'], true);
         } else {
-            $this->view->restrict[] = "created";
+            $this->view->restrict[] = 'created';
         }
         if ($element['edition_user'] != 0 && $element['edition_time'] != $element['creation_time']) {
             $editor = usersModel::find($element['edition_user']);
             $this->view->data['ed_user_name'] = $editor->getUserName();
             $this->view->data['ed_time'] = Dates::isoToString($element['edition_time'], true);
         } else {
-            $this->view->restrict[] = "edited";
+            $this->view->restrict[] = 'edited';
         }
         if (isset($element['printing_user']) && $element['printing_user'] != 0) {
             $printing_user = usersModel::find($element['printing_user']);
             $this->view->data['pr_user_name'] = $printing_user->getUserName();
             $this->view->data['pr_time'] = Dates::isoToString($element['printing_time'], true);
         } else {
-            $this->view->restrict[] = "printed";
+            $this->view->restrict[] = 'printed';
         }
     }
 
@@ -379,9 +379,9 @@ class Controller
     protected function setUserLog($action_key, $element_key, $element_link = null, $date_time = "")
     {
         if (empty($date_time)) {
-            $date_time = Date("Y-m-d H:i:s");
+            $date_time = Date('Y-m-d H:i:s');
         }
-        $element = appElementsModel::findBy("element_key", $element_key);
+        $element = appElementsModel::findBy('element_key', $element_key);
         if (!$element->exists()) {
             return;
         }
@@ -395,7 +395,7 @@ class Controller
         }
         $user_log = new userLogsModel();
         $user_log->set(array(
-            'user_id' => Session::get("user/user_id"),
+            'user_id' => Session::get('user/user_id'),
             'element_id' => $element->getElementId(),
             'action_id' => $actions[$action_key],
             'date_time' => $date_time,
@@ -415,53 +415,53 @@ class Controller
         }
         $actions = ['read' => 8, 'create' => 4, 'update' => 2, 'delete' => 1];
 
-        if (http::isApiRequest() && Session::get("permissions") == null) {
+        if (http::isApiRequest() && Session::get('permissions') == null) {
             $permissions = [];
-            $elements = roleElementsModel::where("role_id", Session::get("user/user_id"))
-                ->join("app_elements", "element_id")
+            $elements = roleElementsModel::where('role_id', Session::get('user/user_id'))
+                ->join('app_elements', 'element_id')
                 ->getAll();
             foreach ($elements as $item) {
                 $permissions[$item['element_key']] = $item['permissions'];
             }
-            Session::set("permissions", $permissions);
+            Session::set('permissions', $permissions);
         }
 
-        $permissions = Session::get("permissions");
+        $permissions = Session::get('permissions');
         if ($permissions == null) {
             if ($response == 'json') {
                 ApiResponse::error(
-                    code: "AUTH_REQUIRED",
+                    code: 'AUTH_REQUIRED',
                     title: _("Error"),
                     message: _("You are not logged in")
                 );
             } elseif ($response == 'embedded') {
-                $this->view->render("main/error");
+                $this->view->render('main/error');
             } else {
                 $this->view->data['title'] = _("Log in");
                 $this->view->standard_form();
-                $this->view->add("styles", "css", array(
+                $this->view->add('styles', 'css', array(
                     'styles/login.css'
                 ));
-                $this->view->data['nav'] = "";
-                $this->view->data['about'] = sprintf(_("About %s"), Session::get("system/app_name"));
-                $this->view->data['content'] = $this->view->render("login", true);
+                $this->view->data['nav'] = '';
+                $this->view->data['about'] = sprintf(_("About %s"), Session::get('system/app_name'));
+                $this->view->data['content'] = $this->view->render('login', true);
                 $this->view->render('main');
             }
             exit();
         } elseif (!isset($permissions[$element]) || ($actions[$action] & $permissions[$element]) == 0) {
             if ($response == "json") {
                 ApiResponse::error(
-                    code: "INSUFFICIENT_PERMISSIONS",
+                    code: 'INSUFFICIENT_PERMISSIONS',
                     title: _("Error"),
                     message: _("You do not have permissions to perform this operation")
                 );
             } elseif ($response == "embedded") {
-                $this->view->render("main/forbidden");
+                $this->view->render('main/forbidden');
             } else {
                 $this->view->data['title'] = _("Not authorized");
                 $this->view->standard_error();
-                $this->view->data['nav'] = $this->view->render("main/nav", true);
-                $this->view->data['content'] = $this->view->render("main/forbidden", true);
+                $this->view->data['nav'] = $this->view->render('main/nav', true);
+                $this->view->data['content'] = $this->view->render('main/forbidden', true);
                 if ($response == "standalone") {
                     $this->view->render('clean_main');
                 } else {
@@ -477,9 +477,9 @@ class Controller
         $this->session_required("html", $this->module);
         $this->view->data['title'] = empty($title) ? _("In construction") : $title;
         $this->view->standard_list();
-        $this->view->data['nav'] = $this->view->render("main/nav", true);
-        $this->view->data['print_header'] = $this->view->render("main/" . Session::get("options/page_header"), true);
-        $this->view->data['content'] = $this->view->render("main/building", true);
-        $this->view->render("main");
+        $this->view->data['nav'] = $this->view->render('main/nav', true);
+        $this->view->data['print_header'] = $this->view->render('main/' . Session::get('options/page_header'), true);
+        $this->view->data['content'] = $this->view->render('main/building', true);
+        $this->view->render('main');
     }
 }

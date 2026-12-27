@@ -231,7 +231,7 @@ class View
             'styles/loading.css',
             'styles/dialogs.css',
             'styles/print_area.css',
-            "styles/currencies.css",
+            'styles/currencies.css',
             'styles/tree.css'
         ]);
         $this->add("scripts", "js", [
@@ -268,7 +268,7 @@ class View
             'styles/loading.css',
             'styles/dialogs.css',
             'styles/print_area.css',
-            "styles/currencies.css"
+            'styles/currencies.css'
         ]);
         $this->add("scripts", "js", [
             'node_modules/jquery/dist/jquery.min.js',
@@ -298,7 +298,7 @@ class View
             'styles/loading.css',
             'styles/dialogs.css',
             'styles/print_area.css',
-            "styles/currencies.css"
+            'styles/currencies.css'
         ]);
         $this->add("scripts", "js", [
             'node_modules/jquery/dist/jquery.min.js',

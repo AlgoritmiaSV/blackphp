@@ -17,8 +17,9 @@ trait ActivityLog
             $options[$args[$i - 1]] = $args[$i];
         }
         if (empty($options['from']) || empty($options['to'])) {
-            $date = Date('Y-m-d');
-            header("Location: /" . $this->module . "/" . __FUNCTION__ . "/from/$date/to/$date/");
+            $method = __FUNCTION__;
+            $currentDate = Date('Y-m-d');
+            header("Location: /{$this->module}/$method/from/$currentDate/to/$currentDate/");
             return;
         }
         $this->view->standard_list();
@@ -58,8 +59,8 @@ trait ActivityLog
         )
             ->join('users', 'user_id')
             ->join('app_elements', 'element_id')
-            ->where('date_time', ">=", $from)
-            ->where('date_time', "<=", $to)
+            ->where('date_time', '>=', $from)
+            ->where('date_time', '<=', $to)
             ->orderBy("date_time", "DESC");
         if (!empty($options['user'])) {
             $logsModel->where("users.user_id", $options['user']);

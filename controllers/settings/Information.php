@@ -10,7 +10,7 @@ trait Information
      */
     public function About()
     {
-        $this->session_required("html", $this->module);
+        $this->session_required('html', $this->module);
         $this->view->data['title'] = sprintf(_("About %s"), Session::get('system/app_name'));
         $this->view->standard_details();
         $this->view->data['nav'] = $this->view->render('main/nav', true);

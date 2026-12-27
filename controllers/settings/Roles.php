@@ -290,7 +290,7 @@ trait Roles
         $_POST['role_name'] = trim($_POST['role_name']);
         $existingRoleModel = rolesModel::where('role_name', $_POST['role_name']);
         if (!empty($_POST['role_id'])) {
-            $existingRoleModel->where('role_id', "!=", $_POST['role_id']);
+            $existingRoleModel->where('role_id', '!=', $_POST['role_id']);
         }
         $existingRole = $existingRoleModel->get();
         if ($existingRole->exists()) {
@@ -321,7 +321,7 @@ trait Roles
         foreach ($elements as $element_id => $permissions) {
             $role_element = roleElementsModel::where('role_id', $role->getRoleId())
                 ->where('element_id', $element_id)
-                ->where('status', ">=", 0)
+                ->where('status', '>=', 0)
                 ->get();
             $role_element->set([
                 'role_id' => $role->getRoleId(),
@@ -367,7 +367,7 @@ trait Roles
             foreach ($request['modules'] as $module_id) {
                 roleModulesModel::where('role_id', $request['role_id'])
                     ->where('module_id', $module_id)
-                    ->where('status', ">=", 0)
+                    ->where('status', '>=', 0)
                     ->get()->set([
                             'module_id' => $module_id,
                             'role_id' => $request['role_id'],
@@ -382,7 +382,7 @@ trait Roles
             foreach ($request['methods'] as $method_id) {
                 roleMethodsModel::where('role_id', $request['role_id'])
                     ->where('method_id', $method_id)
-                    ->where('status', ">=", 0)
+                    ->where('status', '>=', 0)
                     ->get()->set(array(
                             'method_id' => $method_id,
                             'role_id' => $request['role_id'],

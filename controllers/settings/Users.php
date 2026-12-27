@@ -202,7 +202,7 @@ trait Users
 
         #Validate nickname
         $registeredUser = usersModel::where('nickname', $request['nickname'])
-            ->where('user_id', "!=", $request['user_id'])
+            ->where('user_id', '!=', $request['user_id'])
             ->get();
         if ($registeredUser->exists()) {
             ApiResponse::error(

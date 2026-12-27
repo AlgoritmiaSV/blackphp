@@ -137,7 +137,7 @@ class User extends Controller
         # Verificar número de intentos fallidos en los últimos cinco minutos
         $date_time = Date("Y-m-d H:i:s", time() - 300);
         $attemps = loginAttempsModel::where('user_id', $user->getUserId())
-            ->where('date_time', ">=", $date_time)
+            ->where('date_time', '>=', $date_time)
             ->count();
         if ($attemps >= 3) {
             ApiResponse::error(
@@ -323,7 +323,7 @@ class User extends Controller
      */
     public function SaveMyAccount()
     {
-        $this->session_required("json");
+        $this->session_required('json');
 
         $user = usersModel::find(Session::get('user/user_id'));
         if ($_POST['theme_id'] != Session::get('theme_id')) {
@@ -379,7 +379,7 @@ class User extends Controller
      */
     public function ChangePassword()
     {
-        $this->session_required("json");
+        $this->session_required('json');
         $user = usersModel::find(Session::get('user/user_id'));
         if (md5($_POST['current_password']) != $user->getPassword() && !password_verify($_POST['current_password'], $user->getPasswordHash())) {
             ApiResponse::error(

@@ -905,10 +905,10 @@ trait ORM
             $query->where("$table_name.status IS NULL");
         }
         if (self::$_timestamps && !empty($from)) {
-            $query->where("$table_name.edition_time", ">=", $from . " 00:00:00");
+            $query->where("$table_name.edition_time", '>=', $from . " 00:00:00");
         }
         if (self::$_timestamps && !empty($to)) {
-            $query->where("$table_name.edition_time", "<=", $to . " 23:59:59");
+            $query->where("$table_name.edition_time", '<=', $to . " 23:59:59");
         }
         return $query->getAll();
     }
@@ -1059,7 +1059,7 @@ trait ORM
         if (is_array($exclude) && count($exclude) > 0) {
             $catalogModel->whereNotIn($exclude, "field_value");
         } elseif (is_numeric($exclude)) {
-            $catalogModel->where('field_value', "!=", $exclude);
+            $catalogModel->where('field_value', '!=', $exclude);
         }
         return $catalogModel->list("field_value", "description");
     }

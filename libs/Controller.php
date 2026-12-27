@@ -40,7 +40,7 @@ class Controller
      */
     protected $store_dir;
 
-    function __construct()
+    public function __construct()
     {
         #1 Creación de la vista
         $this->view = new View();
@@ -73,14 +73,14 @@ class Controller
         date_default_timezone_set('America/El_Salvador');
 
         #4 Idioma regional (Por defecto = en_US)
-        $locale = "en_US";
-        $lang = "en";
+        $locale = 'en_US';
+        $lang = 'en';
         if (empty(Session::get('locale'))) {
             if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
                 $browser_language = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
-                if ($browser_language == "es") {
-                    $locale = "es_ES";
-                    $lang = "es";
+                if ($browser_language == 'es') {
+                    $locale = 'es_ES';
+                    $lang = 'es';
                 }
                 Session::set('locale', $locale);
                 Session::set('lang', $lang);
@@ -89,19 +89,19 @@ class Controller
             $locale = Session::get('locale');
             $lang = Session::get('lang');
         }
-        $charset = Session::get('charset') ?? "UTF-8";
+        $charset = Session::get('charset') ?? 'UTF-8';
         $this->view->data['lang'] = $lang;
 
         if (defined('LC_MESSAGES')) {
             putenv("LANGUAGE=$locale.$charset");
-            setlocale(LC_MESSAGES, $locale . "." . $charset); // Linux
-            bindtextdomain("messages", "locale/");
+            setlocale(LC_MESSAGES, "$locale.$charset"); // Linux
+            bindtextdomain('messages', 'locale/');
         } else {
-            putenv("LC_ALL={$locale}"); // windows
-            bindtextdomain("messages", ".\locale");
+            putenv("LC_ALL=$locale"); // windows
+            bindtextdomain('messages', '.\locale');
         }
-        bind_textdomain_codeset("messages", 'UTF-8');
-        textdomain("messages");
+        bind_textdomain_codeset('messages', 'UTF-8');
+        textdomain('messages');
 
         #5 Error reporting
         error_reporting(E_ERROR | E_PARSE);
@@ -120,11 +120,11 @@ class Controller
                 # Primera entidad de la tabla
                 $entity = entityDataModel::first()
                     ->toArray();
-                Session::set('server_name', "localhost");
+                Session::set('server_name', 'localhost');
             } else {
                 # Subdominio de la entidad
-                $server_name = explode(".", $_SERVER['SERVER_NAME']);
-                $subdomain = $server_name[0];
+                $serverName = explode(".", $_SERVER['SERVER_NAME']);
+                $subdomain = $serverName[0];
                 if ($subdomain != "installer") {
                     $entity = entityDataModel::findBy('entity_subdomain', $subdomain)
                         ->toArray();
@@ -133,11 +133,11 @@ class Controller
                         if ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) {
                             $protocol .= "s";
                         }
-                        $installer_url = $protocol . "://installer";
-                        for ($i = 1; $i < count($server_name); $i++) {
-                            $installer_url .= ("." . $server_name[$i]);
+                        $installerUrl = "$protocol://installer";
+                        for ($i = 1; $i < count($serverName); $i++) {
+                            $installerUrl .= ("." . $serverName[$i]);
                         }
-                        header("Location: " . $installer_url . "/Installation/NewEntity/" . $subdomain . "/");
+                        header("Location: $installerUrl/Installation/NewEntity/$subdomain/");
                         return;
                     }
                 }
@@ -151,11 +151,11 @@ class Controller
 
             Session::set('entity', $entity);
 
-            $option_list = entityOptionsModel::select("option_key", "option_value")
+            $optionList = entityOptionsModel::select("option_key", "option_value")
                 ->join('app_options', 'option_id')
                 ->getAll();
             $options = array();
-            foreach ($option_list as $item) {
+            foreach ($optionList as $item) {
                 $options[$item['option_key']] = $item['option_value'];
             }
             Session::set('options', $options);
@@ -193,7 +193,7 @@ class Controller
                 $userPhoto = $profilePhoto;
             }
         } elseif (Session::get('installer_id') == null) {
-            $this->view->restrict = array("user");
+            $this->view->restrict = ["user"];
         }
         $this->view->data['user_photo'] = $userPhoto;
 
@@ -205,7 +205,7 @@ class Controller
         #9 Restricciones
         foreach ($options as $key => $value) {
             if ($value == 0) {
-                $this->view->restrict[] = "entity:" . $key;
+                $this->view->restrict[] = "entity:$key";
             }
         }
 
@@ -296,7 +296,7 @@ class Controller
             $this->view->data['title'] = _("Log in");
             $this->view->standard_form();
             $this->view->add('styles', 'css', [
-                "styles/login.css"
+                'styles/login.css'
             ]);
             $this->view->data['nav'] = '';
             $this->view->data['about'] = sprintf(_("About %s"), Session::get('system/app_name'));
@@ -371,12 +371,12 @@ class Controller
      * 
      * @param string $action_key Clave de actividad realizada
      * @param string $element_key Clave del elemento sobre el cual se realiza la actividad
-     * @param int $element_link Identificador del elemento
+     * @param int|null $element_link Identificador del elemento
      * @param string $date_time Fecha y hora en formato ISO
      * 
      * @return void No se devuelven valores
      */
-    protected function setUserLog($action_key, $element_key, $element_link = null, $date_time = "")
+    protected function setUserLog(string $action_key, string $element_key, int|null $element_link = null, string $date_time = "")
     {
         if (empty($date_time)) {
             $date_time = Date('Y-m-d H:i:s');
@@ -455,14 +455,14 @@ class Controller
                     title: _("Error"),
                     message: _("You do not have permissions to perform this operation")
                 );
-            } elseif ($response == "embedded") {
+            } elseif ($response == 'embedded') {
                 $this->view->render('main/forbidden');
             } else {
                 $this->view->data['title'] = _("Not authorized");
                 $this->view->standard_error();
                 $this->view->data['nav'] = $this->view->render('main/nav', true);
                 $this->view->data['content'] = $this->view->render('main/forbidden', true);
-                if ($response == "standalone") {
+                if ($response == 'standalone') {
                     $this->view->render('clean_main');
                 } else {
                     $this->view->render('main');
@@ -474,7 +474,7 @@ class Controller
 
     protected function Building($title = "")
     {
-        $this->session_required("html", $this->module);
+        $this->session_required('html', $this->module);
         $this->view->data['title'] = empty($title) ? _("In construction") : $title;
         $this->view->standard_list();
         $this->view->data['nav'] = $this->view->render('main/nav', true);

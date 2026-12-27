@@ -50,7 +50,7 @@ trait Menu
             $i++;
             $module = entityModulesModel::where('module_id', $module_id)
                 ->where('entity_id', $entity->getEntityId())
-                ->where('status', ">=", 0)
+                ->where('status', '>=', 0)
                 ->get();
             if (empty($module->getEntityModuleId())) {
                 $module->set([
@@ -75,7 +75,7 @@ trait Menu
             $i++;
             $method = entityMethodsModel::where('method_id', $method_id)
                 ->where('entity_id', $entity->getEntityId())
-                ->where('status', ">=", 0)
+                ->where('status', '>=', 0)
                 ->get();
             if (empty($method->getEntityMethodId())) {
                 $method->set([
@@ -102,7 +102,7 @@ trait Menu
             foreach ($_POST['modules'] as $module_id) {
                 $module = roleModulesModel::where('module_id', $module_id)
                     ->where('role_id', $entity->getAdminRole())
-                    ->where('status', ">=", 0)
+                    ->where('status', '>=', 0)
                     ->get();
                 $module->set([
                     'module_id' => $module_id,
@@ -118,7 +118,7 @@ trait Menu
             foreach ($_POST['methods'] as $method_id) {
                 $method = roleMethodsModel::where('method_id', $method_id)
                     ->where('role_id', $entity->getAdminRole())
-                    ->where('status', ">=", 0)
+                    ->where('status', '>=', 0)
                     ->get();
                 $method->set([
                     'role_id' => $entity->getAdminRole(),

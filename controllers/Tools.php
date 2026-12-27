@@ -43,7 +43,7 @@ class Tools extends Controller
      */
     public function index()
     {
-        $this->session_required("html", $this->module);
+        $this->session_required('html', $this->module);
         $this->view->standard_menu();
         $this->view->data['nav'] = $this->view->render('main/nav', true);
         $module = appModulesModel::findBy('module_url', $this->module);

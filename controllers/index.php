@@ -35,7 +35,8 @@ class Index extends Controller
             $this->view->data['module'] = $module['module_url'];
             $this->view->data['methods'] = availableMethodsModel::where('role_id', Session::get('user/role_id'))
                 ->where('module_id', $module['module_id'])
-                ->orderBy('method_order')->getAllArray();
+                ->orderBy('method_order')
+                ->getAllArray();
             $this->view->data['modules'][$key]['module_menu'] = $this->view->render('generic_menu', true);
         }
         $this->view->render('home_content');
@@ -63,9 +64,9 @@ class Index extends Controller
         if ($mode == 'standalone') {
             $this->view->data['title'] = _("Technical support");
             $this->view->standard_menu();
-            $this->view->add('styles', 'css', array(
+            $this->view->add('styles', 'css', [
                 'styles/standalone.css'
-            ));
+            ]);
             $this->view->restrict[] = 'embedded';
             $this->view->data['content'] = $this->view->render('main/technical_support', true);
             $this->view->render('clean_main');
